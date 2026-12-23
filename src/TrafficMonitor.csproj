@@ -1,0 +1,92 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <!-- Windows 10 1809 is the oldest version the Windows App SDK supports -->
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RootNamespace>TrafficMonitor</RootNamespace>
+    <Platforms>x64;ARM64</Platforms>
+    <Platform Condition="'$(Platform)' == '' Or '$(Platform)' == 'AnyCPU'">x64</Platform>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' And '$(Platform)' == 'ARM64'">win-arm64</RuntimeIdentifier>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-x64</RuntimeIdentifier>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+
+    <Version Condition="'$(Version)' == ''">2.0.0</Version>
+    <Company>Tarek Sadek</Company>
+    <Product>Traffic Monitor</Product>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\Icons\icon.ico</ApplicationIcon>
+
+    <!-- WinUI 3, portable: no MSIX package and nothing to install first -->
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <!-- Not a package, but without this "publish" leaves out the compiled XAML -->
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <SelfContained>true</SelfContained>
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+    <SatelliteResourceLanguages>en-US</SatelliteResourceLanguages>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+  </PropertyGroup>
+
+  <!-- Small release: only the parts of .NET that are used. -p:PublishAot=true makes native code instead, but needs several GB of free memory. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <PublishTrimmed>true</PublishTrimmed>
+    <TrimMode>partial</TrimMode>
+    <TieredPGO>false</TieredPGO>
+    <DebuggerSupport>false</DebuggerSupport>
+    <EventSourceSupport>false</EventSourceSupport>
+    <UseSystemResourceKeys>false</UseSystemResourceKeys>
+  </PropertyGroup>
+
+  <!-- One compressed .exe: -p:PublishSingleFile=true. Its manifest differs, so it is built in a folder of its own. -->
+  <PropertyGroup Condition="'$(PublishSingleFile)' == 'true'">
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
+    <IntermediateOutputPath>obj\$(Platform)\$(Configuration)-single\</IntermediateOutputPath>
+  </PropertyGroup>
+
+  <!-- Test builds only: another address to look for updates at -->
+  <ItemGroup Condition="'$(UpdateFeed)' != ''">
+    <AssemblyMetadata Include="UpdateFeed" Value="$(UpdateFeed)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DevWinUI" Version="12.0.1" />
+    <!-- A build tool that DevWinUI passes on by mistake; it would add 17 MB of compiler files -->
+    <PackageReference Include="DevWinUI.SourceGenerator" Version="11.3.0" ExcludeAssets="all" />
+    <PackageReference Include="System.Drawing.Common" Version="10.0.16" />
+    <!-- System.Drawing.Common names it but does not bring it; the native compiler stops without it -->
+    <PackageReference Include="System.Formats.Nrbf" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Fonts\SidraPro\*" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Lang\*.json" LogicalName="Lang.%(Filename)%(Extension)" WithCulture="false" />
+  </ItemGroup>
+
+  <!-- Trimming throws away the machine code these come with, and then every start has to make it again: about a second. They stay whole. -->
+  <Target Name="KeepReadyCode" AfterTargets="PrepareForILLink" Condition="'$(PublishTrimmed)' == 'true'">
+    <ItemGroup>
+      <ManagedAssemblyToLink Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('%(Filename)', '^(System\.Private\.CoreLib|System\.Runtime|System\.Collections|System\.Collections\.Concurrent|System\.Linq|System\.Threading|System\.Memory|System\.ObjectModel|System\.Runtime\.InteropServices|System\.Text\.Json|System\.Text\.Encodings\.Web|System\.Net\.NetworkInformation|System\.Net\.Primitives|System\.Diagnostics\.Process|Microsoft\.Win32\.Registry|WinRT\.Runtime)$'))" TrimMode="copy" />
+    </ItemGroup>
+  </Target>
+
+  <!-- Leave out Windows App SDK texts in languages the app does not have (about 90 folders) -->
+  <Target Name="DropUnusedFiles" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <_Mui Include="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.mui'" />
+      <_Mui Remove="@(_Mui)" Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('%(RelativePath)', '(?i)^(en-us|ar-SA|fr-FR|es-ES|ru-RU)[\\/]'))" />
+      <ResolvedFileToPublish Remove="@(_Mui)" />
+      <!-- Compiler and debugger files, spare garbage collectors, and metadata only a compiler reads -->
+      <_Tool Include="@(ResolvedFileToPublish)" Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('%(Filename)%(Extension)', '(?i)^(Microsoft\.CodeAnalysis|Microsoft\.Build|Microsoft\.DiaSymReader|Humanizer|System\.Composition|DevWinUI\.SourceGenerator|mscordaccore|mscordbi|createdump|clrgc)[^\\]*|\.winmd$'))" />
+      <ResolvedFileToPublish Remove="@(_Tool)" />
+    </ItemGroup>
+  </Target>
+
+</Project>

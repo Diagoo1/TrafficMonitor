@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page x:Class="TrafficMonitor.Views.AboutPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:controls="using:TrafficMonitor.Controls"
+      xmlns:core="using:TrafficMonitor.Core"
+      xmlns:dev="using:DevWinUI">
+    <ScrollViewer>
+        <StackPanel Padding="32,24" Spacing="12">
+            <TextBlock Text="{core:Loc Key=Nav_About}" Style="{StaticResource PageTitle}" />
+            <Grid Style="{StaticResource Card}" CornerRadius="16" Padding="22,20" ColumnSpacing="20">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                <controls:SharpPicture File="Icons/Logo.png" Width="72" Height="72" />
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3">
+                    <TextBlock Text="{core:Loc Key=AppName}" FontSize="22" FontWeight="Bold" />
+                    <TextBlock Text="{core:Loc Key=About_Description}" TextWrapping="Wrap" Opacity="0.8" />
+                    <TextBlock x:Name="VersionText" Style="{StaticResource Muted}" />
+                </StackPanel>
+                <Button Grid.Column="2" Click="Update_Click" Style="{StaticResource AccentButtonStyle}" Height="40" Padding="18,0" CornerRadius="20" VerticalAlignment="Center" AutomationProperties.Name="{core:Loc Key=About_Check}">
+                    <StackPanel Orientation="Horizontal" Spacing="9">
+                        <FontIcon Glyph="&#xE895;" FontSize="14" />
+                        <TextBlock Text="{core:Loc Key=About_Check}" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+            <!-- The designer -->
+            <Grid Style="{StaticResource Card}" CornerRadius="16" Padding="0">
+                <Grid.RowDefinitions><RowDefinition Height="140" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                <!-- The cover melts into the card -->
+                <dev:OpacityMaskView Height="140" HorizontalAlignment="Stretch" VerticalAlignment="Top" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+                    <dev:OpacityMaskView.OpacityMask>
+                        <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1"><GradientStop Offset="0.35" Color="#FF000000" /><GradientStop Offset="1" Color="#00000000" /></LinearGradientBrush>
+                    </dev:OpacityMaskView.OpacityMask>
+                    <Grid Background="{ThemeResource BannerBrush}"><controls:NetworkWaves Stroke="{ThemeResource BrandFillBrush}" /></Grid>
+                </dev:OpacityMaskView>
+                <StackPanel Grid.Row="1" Padding="26,0,26,18">
+                    <Grid Margin="0,-58,0,0">
+                        <!-- The ring lies on the edge of the photo, with no gap; it turns, and a light runs along it -->
+                        <Grid Width="116" Height="116" HorizontalAlignment="Left">
+                            <controls:SharpPicture File="Avatars/Avatar-small.png" Width="110" Height="110" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            <controls:TurningRing />
+                        </Grid>
+                        <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+                            <Button Click="Website_Click" Width="42" Height="42" Padding="0" CornerRadius="21" ToolTipService.ToolTip="{core:Loc Key=About_Website}" AutomationProperties.Name="{core:Loc Key=About_Website}"><FontIcon Glyph="&#xE774;" FontSize="16" /></Button>
+                            <Button Click="Email_Click" Width="42" Height="42" Padding="0" CornerRadius="21" ToolTipService.ToolTip="{core:Loc Key=About_Email}" AutomationProperties.Name="{core:Loc Key=About_Email}"><FontIcon Glyph="&#xE715;" FontSize="16" /></Button>
+                            <Button Click="Donate_Click" Width="42" Height="42" Padding="0" CornerRadius="21" ToolTipService.ToolTip="{core:Loc Key=About_Donate}" AutomationProperties.Name="{core:Loc Key=About_Donate}"><FontIcon Glyph="&#xEB51;" FontSize="16" /></Button>
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock Text="{core:Loc Key=About_DeveloperName}" FontSize="26" FontWeight="Bold" Margin="0,12,0,0" />
+                    <TextBlock Text="{core:Loc Key=About_LeadDeveloper}" FontWeight="SemiBold" Foreground="{ThemeResource BrandBrush}" />
+                    <Border Margin="0,16,0,0" Padding="0">
+                        <controls:MadeWithLove Size="15" HorizontalAlignment="Left" />
+                    </Border>
+                </StackPanel>
+                <!-- The mark of the trade, where the card is empty -->
+                <StackPanel x:Name="CodeMark" Grid.Row="1" Margin="0,0,26,20" Spacing="7" HorizontalAlignment="Right" VerticalAlignment="Bottom" FlowDirection="LeftToRight" IsHitTestVisible="False">
+                    <Path Data="M16,4 L4,16 L16,28 M36,3 L28,29 M48,4 L60,16 L48,28" Width="64" Height="32" HorizontalAlignment="Right" Stroke="{ThemeResource BrandFillBrush}" StrokeThickness="4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+                    <TextBlock Text="design(); build(); repeat();" FontFamily="Cascadia Mono, Consolas" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" HorizontalAlignment="Right" />
+                </StackPanel>
+            </Grid>
+            <controls:AppCard Title="{core:Loc Key=About_Data}" Description="{core:Loc Key=About_DataHint}" IsClickEnabled="True" Click="Data_Click">
+                <controls:AppCard.HeaderIcon><FontIcon Glyph="&#xE8B7;" Foreground="{ThemeResource IconBrush}" /></controls:AppCard.HeaderIcon>
+            </controls:AppCard>
+            <TextBlock Text="{core:Loc Key=About_Credits}" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,12,0,0" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<dev:SegmentedToggle x:Class="TrafficMonitor.Controls.PillTabs"
+                     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                     xmlns:dev="using:DevWinUI"
+                     Kind="Fill" AnimationKind="Slide" HorizontalAlignment="Left">
+    <!-- The colours are in App.xaml and follow the accent -->
+    <dev:SegmentedToggle.Resources>
+        <CornerRadius x:Key="SegmentedToggleCornerRadius">22</CornerRadius>
+        <CornerRadius x:Key="SegmentedToggleItemCornerRadius">18</CornerRadius>
+        <Thickness x:Key="SegmentedTogglePadding">5</Thickness>
+        <Thickness x:Key="SegmentedToggleItemPadding">20,7,20,7</Thickness>
+        <x:Double x:Key="SegmentedToggleItemSpacing">10</x:Double>
+    </dev:SegmentedToggle.Resources>
+</dev:SegmentedToggle>

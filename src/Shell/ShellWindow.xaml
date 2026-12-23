@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="TrafficMonitor.Shell.ShellWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid x:Name="Root">
+        <Grid.Resources>
+            <SolidColorBrush x:Key="NavigationViewSelectionIndicatorForeground" Color="Transparent" />
+            <Style x:Key="HiddenToggle" TargetType="Button"><Setter Property="Opacity" Value="0" /><Setter Property="IsHitTestVisible" Value="False" /><Setter Property="IsTabStop" Value="False" /></Style>
+            <Style x:Key="Divider" TargetType="Rectangle"><Setter Property="Fill" Value="{ThemeResource TextFillColorPrimaryBrush}" /></Style>
+            <Style x:Key="MenuLine" TargetType="Rectangle">
+                <Setter Property="Width" Value="16" /><Setter Property="Height" Value="1.6" /><Setter Property="RadiusX" Value="0.8" /><Setter Property="RadiusY" Value="0.8" />
+                <Setter Property="VerticalAlignment" Value="Top" /><Setter Property="RenderTransformOrigin" Value="0,0.5" />
+                <Setter Property="Fill" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+            </Style>
+        </Grid.Resources>
+        <!-- Opens and closes the menu; it lies on the place the menu keeps for its own, which is hard to see -->
+        <Button x:Name="MenuButton" Width="40" Height="36" Margin="4,4,0,0" Padding="0" CornerRadius="4" BorderThickness="0" Background="Transparent" HorizontalAlignment="Left" VerticalAlignment="Top" HorizontalContentAlignment="Left" Click="Menu_Click">
+            <StackPanel Orientation="Horizontal">
+                <!-- Three lines while the menu is closed; the last one shortens while it is open -->
+                <Grid Width="16" Height="16" Margin="12,0">
+                    <Rectangle Style="{StaticResource MenuLine}" Margin="0,2.2,0,0" />
+                    <Rectangle Style="{StaticResource MenuLine}" Margin="0,7.2,0,0" />
+                    <Rectangle Style="{StaticResource MenuLine}" Margin="0,12.2,0,0"><Rectangle.RenderTransform><ScaleTransform x:Name="LineBottom" /></Rectangle.RenderTransform></Rectangle>
+                </Grid>
+                <TextBlock x:Name="MenuText" Margin="4,0,0,0" FontSize="14" VerticalAlignment="Center" TextWrapping="NoWrap"><TextBlock.OpacityTransition><ScalarTransition Duration="0:0:0.16" /></TextBlock.OpacityTransition></TextBlock>
+            </StackPanel>
+        </Button>
+        <!-- Marks the chosen page, with the menu open or closed -->
+        <Border x:Name="Pill" Width="3" Height="16" CornerRadius="1.5" Margin="4,0" Opacity="0" HorizontalAlignment="Left" VerticalAlignment="Top" Background="{ThemeResource BrandFillBrush}" IsHitTestVisible="False" />
+    </Grid>
+</Window>

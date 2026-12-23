@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="TrafficMonitor.Controls.KindTag"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:TrafficMonitor.Controls"
+             xmlns:core="using:TrafficMonitor.Core"
+             IsTabStop="False" IsHitTestVisible="False">
+    <Grid>
+        <controls:TagChip x:Name="UserTag" Glyph="&#xE77B;" Text="{core:Loc Key=Kind_User}" Tint="{ThemeResource BrandBrush}" />
+        <controls:TagChip x:Name="SystemTag" Glyph="&#xE83D;" Text="{core:Loc Key=Processes_System}" Tint="{ThemeResource TextFillColorSecondaryBrush}" Visibility="Collapsed" />
+        <controls:TagChip x:Name="BrowserTag" Glyph="&#xE774;" Text="{core:Loc Key=Kind_Browser}" Tint="{ThemeResource DownloadBrush}" Visibility="Collapsed" />
+        <controls:TagChip x:Name="PackageTag" Glyph="&#xE7B8;" Text="{core:Loc Key=Kind_Package}" Tint="{ThemeResource KindPackageBrush}" Visibility="Collapsed" />
+        <controls:TagChip x:Name="DeveloperTag" Glyph="&#xE943;" Text="{core:Loc Key=Kind_Developer}" Tint="{ThemeResource PingBrush}" Visibility="Collapsed" />
+    </Grid>
+</UserControl>

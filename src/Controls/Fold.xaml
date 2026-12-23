@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="TrafficMonitor.Controls.Fold"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             IsTabStop="False">
+    <Grid Style="{StaticResource Inset}" Padding="0">
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+        <Button x:Name="Header" Click="Header_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Height="46" Padding="16,0" CornerRadius="12" BorderThickness="0">
+            <Button.Resources>
+                <SolidColorBrush x:Key="ButtonBackground" Color="Transparent" />
+                <SolidColorBrush x:Key="ButtonBackgroundDisabled" Color="Transparent" />
+                <StaticResource x:Key="ButtonBackgroundPointerOver" ResourceKey="ChipBrush" />
+                <StaticResource x:Key="ButtonBackgroundPressed" ResourceKey="ChipBrush" />
+            </Button.Resources>
+            <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                <TextBlock x:Name="HeadingText" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" />
+                <TextBlock x:Name="SummaryText" Grid.Column="1" Style="{StaticResource Muted}" TextTrimming="CharacterEllipsis" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                <FontIcon x:Name="Arrow" Grid.Column="2" Glyph="&#xE70D;" FontSize="11" RenderTransformOrigin="0.5,0.5" VerticalAlignment="Center">
+                    <FontIcon.RenderTransform><RotateTransform x:Name="Turn" /></FontIcon.RenderTransform>
+                </FontIcon>
+            </Grid>
+        </Button>
+        <!-- As high as the part that is out so far; the rest is cut off -->
+        <Grid x:Name="Window" Grid.Row="1" Visibility="Collapsed" SizeChanged="Window_SizeChanged">
+            <ContentPresenter x:Name="Inside" Margin="16,2,16,14" VerticalAlignment="Top" />
+        </Grid>
+    </Grid>
+</UserControl>

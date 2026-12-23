@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="TrafficMonitor.Shell.TitleHeader"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:TrafficMonitor.Controls"
+             xmlns:core="using:TrafficMonitor.Core"
+             Height="48" IsTabStop="False">
+    <UserControl.Resources>
+        <!-- The app's own buttons: flat until the mouse is over them, with icons drawn in round lines -->
+        <Style x:Key="HeaderButton" TargetType="Button" BasedOn="{StaticResource HeaderNavigationButtonStyle}">
+            <Setter Property="Width" Value="40" /><Setter Property="Height" Value="32" />
+            <Setter Property="Padding" Value="0" /><Setter Property="Margin" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" /><Setter Property="CornerRadius" Value="4" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" /><Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="IsTabStop" Value="False" />
+        </Style>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+        <!-- Dragging works on this part only, so the buttons stay clickable -->
+        <Grid x:Name="DragArea" Background="Transparent">
+            <StackPanel Orientation="Horizontal" Spacing="12" Margin="12,0" VerticalAlignment="Center">
+                <controls:SharpPicture File="Icons/Logo.png" Width="24" Height="24" />
+                <TextBlock Text="{core:Loc Key=AppName}" FontSize="15" FontWeight="Bold" VerticalAlignment="Center" />
+            </StackPanel>
+        </Grid>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="2" Margin="0,0,8,0" VerticalAlignment="Center">
+            <Button x:Name="ThemeButton" Style="{StaticResource HeaderButton}" Click="Theme_Click" Margin="0,0,10,0" AutomationProperties.Name="{core:Loc Key=Header_Theme}" ToolTipService.ToolTip="{core:Loc Key=Header_Theme}"><FontIcon x:Name="ThemeIcon" FontSize="15" /></Button>
+            <Button Style="{StaticResource HeaderButton}" Click="Minimize_Click" AutomationProperties.Name="{core:Loc Key=Window_Minimize}" ToolTipService.ToolTip="{core:Loc Key=Window_Minimize}"><PathIcon Data="F1 M3.5,7.15 H12.5 A0.85,0.85 0 0 1 12.5,8.85 H3.5 A0.85,0.85 0 0 1 3.5,7.15 Z" Width="16" Height="16" /></Button>
+            <Button x:Name="MaximizeButton" Style="{StaticResource HeaderButton}" Click="Maximize_Click">
+                <Grid>
+                    <PathIcon x:Name="GrowIcon" Data="F0 M5.4,2.6 H10.6 A2.8,2.8 0 0 1 13.4,5.4 V10.6 A2.8,2.8 0 0 1 10.6,13.4 H5.4 A2.8,2.8 0 0 1 2.6,10.6 V5.4 A2.8,2.8 0 0 1 5.4,2.6 Z M5.4,4.2 A1.2,1.2 0 0 0 4.2,5.4 V10.6 A1.2,1.2 0 0 0 5.4,11.8 H10.6 A1.2,1.2 0 0 0 11.8,10.6 V5.4 A1.2,1.2 0 0 0 10.6,4.2 Z" Width="16" Height="16" />
+                    <PathIcon x:Name="ShrinkIcon" Visibility="Collapsed" Data="F0 M4.6,5.2 H8.8 A2.2,2.2 0 0 1 11,7.4 V11.6 A2.2,2.2 0 0 1 8.8,13.8 H4.6 A2.2,2.2 0 0 1 2.4,11.6 V7.4 A2.2,2.2 0 0 1 4.6,5.2 Z M4.6,6.8 A0.6,0.6 0 0 0 4,7.4 V11.6 A0.6,0.6 0 0 0 4.6,12.2 H8.8 A0.6,0.6 0 0 0 9.4,11.6 V7.4 A0.6,0.6 0 0 0 8.8,6.8 Z M6.4,2.2 H10.6 A3.4,3.4 0 0 1 14,5.6 V9.8 A0.8,0.8 0 0 1 12.4,9.8 V5.6 A1.8,1.8 0 0 0 10.6,3.8 H6.4 A0.8,0.8 0 0 1 6.4,2.2 Z" Width="16" Height="16" />
+                </Grid>
+            </Button>
+            <Button Style="{StaticResource HeaderButton}" Click="Close_Click" AutomationProperties.Name="{core:Loc Key=Window_Close}" ToolTipService.ToolTip="{core:Loc Key=Window_Close}">
+                <Button.Resources>
+                    <SolidColorBrush x:Key="CalendarViewNavigationButtonBackgroundPointerOver" Color="#E5484D" />
+                    <SolidColorBrush x:Key="CalendarViewNavigationButtonBackgroundPressed" Color="#C93A40" />
+                    <SolidColorBrush x:Key="CalendarViewHeaderNavigationButtonForegroundPointerOver" Color="White" />
+                    <SolidColorBrush x:Key="CalendarViewHeaderNavigationButtonForegroundPressed" Color="White" />
+                </Button.Resources>
+                <PathIcon Data="F1 M4.6,3.4 L12.6,11.4 A0.85,0.85 0 0 1 11.4,12.6 L3.4,4.6 A0.85,0.85 0 0 1 4.6,3.4 Z M12.6,4.6 L4.6,12.6 A0.85,0.85 0 0 1 3.4,11.4 L11.4,3.4 A0.85,0.85 0 0 1 12.6,4.6 Z" Width="16" Height="16" />
+            </Button>
+        </StackPanel>
+    </Grid>
+</UserControl>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="TrafficMonitor.Shell.LiveCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:TrafficMonitor.Controls"
+             xmlns:core="using:TrafficMonitor.Core"
+             Margin="8,8,8,12" IsTabStop="False">
+    <Grid Style="{StaticResource Card}" CornerRadius="16" Padding="16,14">
+        <StackPanel>
+            <!-- What was used today comes first; the network it runs on stands quietly beside it -->
+            <Grid ColumnSpacing="10">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition /></Grid.ColumnDefinitions>
+                <TextBlock Text="{core:Loc Key=Common_Today}" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" />
+                <Grid Grid.Column="1" ColumnSpacing="6" HorizontalAlignment="Right">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition /></Grid.ColumnDefinitions>
+                    <FontIcon x:Name="KindIcon" FontSize="13" Foreground="{ThemeResource IconBrush}" />
+                    <TextBlock x:Name="NameText" Grid.Column="1" Style="{StaticResource Muted}" FontSize="12" VerticalAlignment="Center" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+                </Grid>
+            </Grid>
+            <TextBlock x:Name="TodayText" Margin="0,3,0,0" FontSize="26" FontWeight="Bold" HorizontalAlignment="Left" FlowDirection="LeftToRight" />
+            <!-- Its upload and download parts -->
+            <Grid Height="4" Margin="0,8,0,14" ColumnSpacing="3">
+                <Grid.ColumnDefinitions><ColumnDefinition x:Name="UpPart" MinWidth="6" /><ColumnDefinition x:Name="DownPart" MinWidth="6" /></Grid.ColumnDefinitions>
+                <Border CornerRadius="2" Background="{ThemeResource UploadBrush}" />
+                <Border Grid.Column="1" CornerRadius="2" Background="{ThemeResource DownloadBrush}" />
+            </Grid>
+            <Grid ColumnSpacing="9" RowSpacing="7">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition /></Grid.ColumnDefinitions>
+                <Grid.RowDefinitions><RowDefinition /><RowDefinition /></Grid.RowDefinitions>
+                <controls:SpeedIcon IsUpload="True" Width="20" Height="20" />
+                <TextBlock x:Name="UpText" Grid.Column="1" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" HorizontalAlignment="Left" FlowDirection="LeftToRight" />
+                <controls:SpeedIcon Grid.Row="1" Width="20" Height="20" />
+                <TextBlock x:Name="DownText" Grid.Row="1" Grid.Column="1" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" HorizontalAlignment="Left" FlowDirection="LeftToRight" />
+            </Grid>
+        </StackPanel>
+    </Grid>
+</UserControl>

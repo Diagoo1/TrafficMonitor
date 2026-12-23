@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="TrafficMonitor.Controls.IconChip"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Width="42" Height="42" IsTabStop="False" VerticalAlignment="Center">
+    <Border x:Name="Ground" Style="{StaticResource IconGround}" CornerRadius="12">
+        <FontIcon x:Name="Icon" FontSize="18" Foreground="{ThemeResource IconBrush}" />
+    </Border>
+</UserControl>
