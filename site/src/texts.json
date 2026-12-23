@@ -5,8 +5,6 @@
   "about": "Live upload and download speed, usage per program, blocking, a real speed test and a full history. Free for Windows 10 and 11.",
   "get": "Download",
   "other": "العربية",
-  "facts": "Free, for Windows 10 and 11",
-  "code": "Source on GitHub",
   "scenes": [
    [
     "top",
@@ -99,7 +97,7 @@
    "by",
    "Tarek Sadek"
   ],
-  "up": "Back to top"
+  "code": "The project on GitHub"
  },
  "ar": {
   "name": "مراقب الشبكة",
@@ -107,8 +105,6 @@
   "about": "سرعة الرفع والتنزيل لحظة بلحظة، واستهلاك كل برنامج، والمنع من الإنترنت، واختبار سرعة حقيقي، وسجل كامل. مجاني لويندوز 10 و11.",
   "get": "تحميل",
   "other": "English",
-  "facts": "مجاني، لويندوز 10 و11",
-  "code": "الكود على GitHub",
   "scenes": [
    [
     "top",
@@ -201,6 +197,6 @@
    "بواسطة",
    "طارق صادق"
   ],
-  "up": "الصعود لأعلى"
+  "code": "المشروع على GitHub"
  }
 }

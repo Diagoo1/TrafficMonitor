@@ -9,9 +9,8 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches,$=s=>document
 let renderer;
 try{const t=document.createElement('canvas').getContext('webgl2');if(!t||q.has('flat'))throw 0;t.getExtension('WEBGL_lose_context')?.loseContext();
  renderer=new WebGLRenderer({canvas:$('#c'),alpha:true,antialias:true,stencil:false,powerPreference:'high-performance'})}catch{flat()}
-// back to the top: the picture dims, jumps and returns, so a slow phone does not have to draw the whole way back
-const up=$('#up'),seeUp=()=>up.classList.toggle('see',scrollY>innerHeight*.8);addEventListener('scroll',seeUp,{passive:true});seeUp();
-up.addEventListener('click',()=>{root.classList.add('jump');setTimeout(()=>{scrollTo({top:0,behavior:'instant'});setTimeout(()=>root.classList.remove('jump'),350)},still?0:260)});
+// the logo goes back to the top: the picture dims, jumps and returns, so a slow phone does not draw the whole way back
+$('.logo').addEventListener('click',e=>{e.preventDefault();if(scrollY<9)return;root.classList.add('jump');setTimeout(()=>{scrollTo({top:0,behavior:'instant'});setTimeout(()=>root.classList.remove('jump'),350)},still?0:260)});
 if(renderer)try{start()}catch(e){console.error(e);flat()}
 
 /* No WebGL: the same page with still pictures made from the same pieces. */
@@ -133,7 +132,7 @@ const shots=()=>{const side=wide?.215*dir:0,up=wide?0:-.17,A={tz:0,p:1};return[
  {x:4.6-2.4*dir,y:3.6,z:wide?6.4:7,tx:wide?4.4:5.3,ty:2.5,tz:-5.4,sx:side,sy:up,p:.55},
  {x:0,y:12.5,z:31,tx:0,ty:4.6,sx:side,sy:up},
  {x:0,y:5.4,z:31,tx:0,ty:5,sx:0,sy:wide?.11:.02},
- {x:0,y:wide?45:39,z:wide?30:27,tx:0,ty:.3,sx:0,sy:wide?-.275:-.235}].map(o=>({...A,...o}))};
+ {x:0,y:wide?36:36,z:wide?25:25,tx:0,ty:.3,sx:0,sy:wide?-.2:-.17}].map(o=>({...A,...o}))};
 const words=$$('.beat').map(b=>[...b.querySelectorAll('h1,h2')].flatMap(h=>{const w=h.textContent.split(' ');h.textContent='';return w.flatMap((x,i)=>{const s=document.createElement('span');s.textContent=x;h.append(s,i<w.length-1?' ':'');return[s]})}));
 const acts=[];
 function build(){const at=tl?.scrollTrigger.progress||0;if(tl){tl.scrollTrigger.kill();tl.kill()}
