@@ -8,7 +8,7 @@ fs.rmSync('public',{recursive:true,force:true});fs.mkdirSync('public/assets',{re
 const put=(name,data)=>{const x=path.extname(name),f=`assets/${path.basename(name,x)}.${createHash('sha256').update(data).digest('hex').slice(0,8)}${x}`;fs.writeFileSync('public/'+f,data);return f},file=n=>put(n,fs.readFileSync('src/'+n));
 const out=es.buildSync({entryPoints:['src/main.js'],bundle:true,minify:true,format:'iife',target:['es2018'],write:false,legalComments:'linked',outfile:'app.js'}).outputFiles;
 const app=put('app.js',Buffer.from(out.find(f=>f.path.endsWith('.js')).text.replace(/\/\*! For license.*?\*\/\s*$/s,'')));
-fs.writeFileSync('public/assets/LICENSES.txt',['three','gsap'].map(n=>{const d=`node_modules/${n}/`,l=['LICENSE','LICENSE.md'].find(f=>fs.existsSync(d+f)),j=JSON.parse(fs.readFileSync(d+'package.json'));return`${n} ${j.version}\n${l?fs.readFileSync(d+l,'utf8'):j.license}`}).join('\n\n'));
+fs.writeFileSync('public/assets/LICENSES.txt',['three','gsap'].map(n=>{const d=`node_modules/${n}/`,l=['LICENSE','LICENSE.md'].find(f=>fs.existsSync(d+f)),j=JSON.parse(fs.readFileSync(d+'package.json'));return`${n} ${j.version}\n${l?fs.readFileSync(d+l,'utf8'):j.license}`}).join('\n\n')+'\n\nSidra Pro (font)\n'+fs.readFileSync('src/OFL.txt','utf8'));
 fs.copyFileSync('src/social.jpg','public/assets/social.jpg');fs.writeFileSync('public/.nojekyll','');
 const F={LOGO:file('logo.png'),BOLD:file('bold.woff2'),REGULAR:file('regular.woff2'),APP:app};
 for(const l of ['en','ar']){const t=T[l],ar=l==='ar',up=ar?'../':'',d=JSON.parse(fs.readFileSync(`src/pieces-${l}.json`));Object.assign(d,{l});for(const k of 'ABC')d[k]=up+file(`pieces-${l}-${k.toLowerCase()}.webp`);

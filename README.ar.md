@@ -6,6 +6,8 @@
 
 <p dir="rtl"><b>اعرف أين يذهب الإنترنت عندك، وأي برنامج يستهلكه.</b><br>السرعة لحظة بلحظة على سطح المكتب وشريط المهام، واستهلاك كل برنامج، واختبار سرعة حقيقي، وسجل كامل، في تصميم هادئ وعصري.</p>
 
+**[شاهده وهو يعمل: موقع البرنامج ←](https://diagoo1.github.io/TrafficMonitor/ar/)**
+
 <p><a href="README.md"><img src="https://raw.githubusercontent.com/Diagoo1/TrafficMonitor/badges/lang-en-off.png" alt="English" height="32"></a><a href="README.ar.md"><img src="https://raw.githubusercontent.com/Diagoo1/TrafficMonitor/badges/lang-ar-on.png" alt="العربية" height="32"></a></p>
 
 <p>
@@ -56,8 +58,6 @@
 > **قد يعرض ويندوز رسالة «قام Windows بحماية الكمبيوتر الشخصي»**، لأن الملف غير موقّع بشهادة مدفوعة. تأكد أنك حمّلته من هذه الصفحة، ثم اختر **مزيد من المعلومات ← تشغيل على أي حال**. بصمة SHA-256 مكتوبة في صفحة الإصدار.
 
 **تستخدم الإصدار 1.0؟** كان ملفًا محمولًا: أغلقه واحذفه، ثم شغّل نسخة التثبيت.
-
-**[شوفه وهو شغال: موقع البرنامج ←](https://diagoo1.github.io/TrafficMonitor/ar/)**
 
 ## جولة بالصور
 
