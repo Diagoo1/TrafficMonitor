@@ -9,6 +9,9 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches,$=s=>document
 let renderer;
 try{const t=document.createElement('canvas').getContext('webgl2');if(!t||q.has('flat'))throw 0;t.getExtension('WEBGL_lose_context')?.loseContext();
  renderer=new WebGLRenderer({canvas:$('#c'),alpha:true,antialias:true,stencil:false,powerPreference:'high-performance'})}catch{flat()}
+// back to the top: the picture dims, jumps and returns, so a slow phone does not have to draw the whole way back
+const up=$('#up'),seeUp=()=>up.classList.toggle('see',scrollY>innerHeight*.8);addEventListener('scroll',seeUp,{passive:true});seeUp();
+up.addEventListener('click',()=>{root.classList.add('jump');setTimeout(()=>{scrollTo({top:0,behavior:'instant'});setTimeout(()=>root.classList.remove('jump'),350)},still?0:260)});
 if(renderer)try{start()}catch(e){console.error(e);flat()}
 
 /* No WebGL: the same page with still pictures made from the same pieces. */
@@ -109,8 +112,8 @@ procs.renderOrder=-1;
 const town=city({parent:lap,TA,TB,own,mesh,rect,add,weak,redraw:()=>{st.dirty=true},apps:[['Chrome',rtl?2.75:2.78,-9,-3],['Visual Studio',4.25,9,-15],['Download Manager',2.93,-27,-15],['Claude',2.69,21,-9]]});
 
 /* ---------- direction ---------- */
-const C={x:0,y:0,z:0,tx:0,ty:0,tz:0,sx:0,sy:0,p:1},L={open:1,y:0,ry:0,on:1,rx:0},I={open:0,on:0},F={halo:0,hs:20,hy:5,beam:0,block:0,sh:0,shr:.6,tun:0,gz:0,g:0,gv:0,flow:0,look:0,ring:0,logo:.25,rise:0,off:0,sign:0,near:0,pr:0,hi:0,hk:0,warm:0,love:0};
-const rose=['#ff5a78','#9a6bff'].map(c=>new Color(c)),amber=['#ffb454','#ff6a4d'].map(c=>new Color(c)),B=[0,1,2,3,4,5,6,7.55,8.6,9.6,10.7,11.7,12.7,14.56,16],LEN=16.5;
+const C={x:0,y:0,z:0,tx:0,ty:0,tz:0,sx:0,sy:0,p:1},L={open:1,y:0,ry:0,on:1,rx:0},I={open:0,on:0},F={halo:0,hs:20,hy:5,beam:0,block:0,sh:0,shr:.6,tun:0,gz:0,g:0,gv:0,flow:0,look:0,ring:0,logo:.25,rise:0,off:0,sign:0,near:0,pr:0,hi:0,hk:0,warm:0};
+const amber=['#ffb454','#ff6a4d'].map(c=>new Color(c)),B=[0,1,2,3,4,5,6,7.55,8.6,9.6,10.7,11.7,12.7,14.56],LEN=15.15;
 const tints=[['#5ccbea','#6f7fe8'],['#a78bfa','#ec5fb8'],['#3ddc97','#22b8cf'],['#ffb454','#f2637e']].map(t=>t.map(c=>new Color(c)));
 let wide=true,tl,size=[1,1],far=1;
 const spread=n=>{let h=7;for(const c of n)h=(h*31+c.charCodeAt(0))%997;return h/997};
@@ -130,12 +133,11 @@ const shots=()=>{const side=wide?.215*dir:0,up=wide?0:-.17,A={tz:0,p:1};return[
  {x:4.6-2.4*dir,y:3.6,z:wide?6.4:7,tx:wide?4.4:5.3,ty:2.5,tz:-5.4,sx:side,sy:up,p:.55},
  {x:0,y:12.5,z:31,tx:0,ty:4.6,sx:side,sy:up},
  {x:0,y:5.4,z:31,tx:0,ty:5,sx:0,sy:wide?.11:.02},
- {x:0,y:wide?30:33,z:wide?21:23,tx:0,ty:.3,sx:0,sy:wide?-.175:-.13},
- {x:0,y:wide?20:22,z:wide?34:36,tx:0,ty:3,sx:0,sy:0}].map(o=>({...A,...o}))};
+ {x:0,y:wide?45:39,z:wide?30:27,tx:0,ty:.3,sx:0,sy:wide?-.275:-.235}].map(o=>({...A,...o}))};
 const words=$$('.beat').map(b=>[...b.querySelectorAll('h1,h2')].flatMap(h=>{const w=h.textContent.split(' ');h.textContent='';return w.flatMap((x,i)=>{const s=document.createElement('span');s.textContent=x;h.append(s,i<w.length-1?' ':'');return[s]})}));
 const acts=[];
 function build(){const at=tl?.scrollTrigger.progress||0;if(tl){tl.scrollTrigger.kill();tl.kill()}
- const S=shots();Object.assign(C,S[0]);Object.assign(L,{open:1,y:0,ry:0,on:1,rx:0});Object.assign(F,{halo:.5,hs:21,hy:5,beam:0,block:0,sh:0,shr:.6,tun:0,gz:0,g:0,gv:0,flow:0,look:0,ring:0,logo:.25,rise:0,off:0,sign:0,near:0,pr:0,hi:0,hk:0,warm:0,love:0,lk:0});
+ const S=shots();Object.assign(C,S[0]);Object.assign(L,{open:1,y:0,ry:0,on:1,rx:0});Object.assign(F,{halo:.5,hs:21,hy:5,beam:0,block:0,sh:0,shr:.6,tun:0,gz:0,g:0,gv:0,flow:0,look:0,ring:0,logo:.25,rise:0,off:0,sign:0,near:0,pr:0,hi:0,hk:0,warm:0,lk:0});
  for(const n of names)Object.assign(P[n].s,home[n]?inScreen(n):{x:0,y:-4,z:-10,rx:.8,ry:0,rz:0,k:.6,o:0,l:1});
  tl=gsap.timeline({defaults:{ease:'power2.inOut',lazy:false},onUpdate(){st.dirty=true},scrollTrigger:{trigger:'#track',start:'top top',end:'bottom bottom',scrub:still?true:.9}});
  const to=(o,v,t,d,e)=>tl.to(o,{...v,duration:d,...(e?{ease:e}:{})},t);
@@ -175,12 +177,11 @@ function build(){const at=tl?.scrollTrigger.progress||0;if(tl){tl.scrollTrigger.
  // 12 -> 13 back into the laptop, and it closes
  for(const n in home)tl.set(P[n].s,inScreen(n),13.72);tl.set(L,{ry:-.5*dir,rx:0,y:-24},13.72);
  to(F,{lk:0},13.8,.3,'power2.in');to(F,{look:0},14.1,.3,'none');to(C,S[13],13.85,.6);to(L,{y:0,ry:Math.PI+.13*dir},13.9,.62,'power3.out');to(L,{open:0,on:0},14.2,.42);to(F,{logo:1},14.48,.2);to(F,{hs:27,hy:-1,halo:.75},14.2,.4);
- // 13 -> 14 the laptop leaves, the room warms, and a pulse draws itself up to the heart
- to(C,S[14],15.3,.6);to(L,{y:-26,ry:Math.PI-.5*dir},15.3,.55,'power2.in');to(F,{logo:.25},15.3,.3);to(F,{love:1},15.4,.45,'none');to(F,{hs:30,hy:2,halo:.7},15.4,.45);
- tl.fromTo('.pulse .l',{strokeDashoffset:1},{strokeDashoffset:0,duration:.4,ease:'power1.inOut'},15.68).fromTo('.pulse .r',{strokeDashoffset:1},{strokeDashoffset:0,duration:.34,ease:'power1.out'},16.06).fromTo('.heart',{scale:0},{scale:1,duration:.2,ease:'back.out(2.2)'},16);
+ // under the button the signature: a pulse runs in from both sides, and where it meets the heart beats
+ tl.fromTo('.pulse path',{strokeDashoffset:1},{strokeDashoffset:0,duration:.26,ease:'power1.inOut'},14.72).fromTo('.pulse p',{opacity:0},{opacity:1,duration:.14},14.78).fromTo('.heart',{scale:0},{scale:1,duration:.16,ease:'back.out(2.2)'},14.88).fromTo('.name',{y:26,opacity:0},{y:0,opacity:1,duration:.16,ease:'power3.out'},14.94);
  tl.to({},{duration:.01},LEN-.01);
  // words
- $$('.beat').forEach((b,i)=>{const a=B[i]-(i&&i<13?.12:i===14?.16:0),z=i===14?0:i===13?15.3:i===12?13.75:i?B[i+1]-.58:.28,rest=[...b.querySelectorAll('.in')];
+ $$('.beat').forEach((b,i)=>{const a=B[i]-(i&&i<13?.12:0),z=i===13?0:i===12?13.75:i?B[i+1]-.58:.28,rest=[...b.querySelectorAll('.in')];
   if(i){tl.fromTo(words[i],{y:46,opacity:0},{y:0,opacity:1,duration:.2,stagger:.035,ease:'power3.out',immediateRender:true},a);if(rest.length)tl.fromTo(rest,{y:24,opacity:0},{y:0,opacity:1,duration:.18,stagger:.05,ease:'power2.out',immediateRender:true},a+.1)}
   acts[i]={b,a:i?a-.01:-1,z:z||99,s:''}});
  st.dirty=true;ScrollTrigger.refresh()}
@@ -198,7 +199,7 @@ function frame(time){const dt=last?time-last:16;last=time;const moving=Math.abs(
  if(!(st.dirty||st.idle||moving)||document.hidden){drawAt=0;return}if(!st.dirty&&!moving&&time-drawAt<(phone?30:14))return;const live=st.dirty; // between scrolls a phone rests at half the pace
  cx+=(mx-cx)*.05;cy+=(my-cy)*.05;if(st.idle)st.time+=Math.min(dt,50)/1000;const t=st.time;st.dirty=false;
  // room light
- const k=clamp(F.look,0,3),a=Math.min(2,k|0),m=k-a;TA.value.lerpColors(tints[a][0],tints[a+1][0],m);TB.value.lerpColors(tints[a][1],tints[a+1][1],m);if(F.warm>.001){TA.value.lerp(amber[0],F.warm);TB.value.lerp(amber[1],F.warm)}if(F.love>.001){TA.value.lerp(rose[0],F.love);TB.value.lerp(rose[1],F.love)}
+ const k=clamp(F.look,0,3),a=Math.min(2,k|0),m=k-a;TA.value.lerpColors(tints[a][0],tints[a+1][0],m);TB.value.lerpColors(tints[a][1],tints[a+1][1],m);if(F.warm>.001){TA.value.lerp(amber[0],F.warm);TB.value.lerp(amber[1],F.warm)}
  const b=bg.map((_,i)=>clamp(1-Math.abs(k-i),0,1).toFixed(2)),bj=b.join();if(bj!==bgs){bgs=bj;bg.forEach((e,i)=>{e.style.opacity=b[i];e.style.visibility=+b[i]?'visible':'hidden'})}
  // camera
  const f=far**C.p;V.set(C.x-C.tx,C.y-C.ty,C.z-C.tz).multiplyScalar(f);const yaw=cx*.16+Math.sin(t*.31)*.018,c=Math.cos(yaw),s=Math.sin(yaw);cam.position.set(C.tx+V.x*c+V.z*s,C.ty+V.y-cy*3*f+Math.sin(t*.43)*.16,C.tz-V.x*s+V.z*c);cam.lookAt(C.tx,C.ty,C.tz);
@@ -234,5 +235,5 @@ function ready(){resize();build();
  renderer.initTexture(tex.A);renderer.initTexture(tex.B);renderer.initTexture(tex.C);scene.traverse(o=>{o.userData.v=o.visible;o.visible=true});renderer.compile(scene,cam);renderer.render(scene,cam);scene.traverse(o=>{o.visible=o.userData.v});
  tune();renderer.setAnimationLoop(frame);root.classList.add('on');const go=()=>{st.dirty=true};
  if(still||scrollY>200)Object.assign(I,{open:1,on:1});else gsap.timeline({onUpdate:go}).to(I,{open:1,duration:1.7,ease:'power3.inOut'},.15).to(I,{on:1,duration:.7,ease:'power2.out'},1.05)}
-dots.forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();const T=(i===14?LEN:i===13?14.95:i?B[i]+.14:0)/LEN;scrollTo({top:T*($('#track').offsetHeight-innerHeight),behavior:still?'auto':'smooth'})}));
+dots.forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();const T=(i===13?LEN:i?B[i]+.14:0)/LEN;scrollTo({top:T*($('#track').offsetHeight-innerHeight),behavior:still?'auto':'smooth'})}));
 if(q.has('test'))window.TM={tune,len:LEN,F,C,st,renderer,drawn:()=>drawn,tl:()=>tl,I}}
