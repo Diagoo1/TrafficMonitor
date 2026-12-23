@@ -65,7 +65,7 @@ public sealed class SettingsData
     public string AccentColor { get; set; } = "#5CCBEA";
     /// <summary>The end of the gradient; empty for a single colour.</summary>
     public string AccentColor2 { get; set; } = "#3B9EE5";
-    /// <summary>Shape of the upload and download arrows, see Controls/Arrows.cs.</summary>
+    /// <summary>Shape of the upload and download arrows, see Controls/Icons/Arrows.cs.</summary>
     public int ArrowStyle { get; set; }
     public bool AutoUpdate { get; set; } = true;
     public string LastVersion { get; set; } = "";
