@@ -73,6 +73,12 @@
 | **فاتح وداكن**: يتبع ويندوز أو كما تحب | **الإعدادات**: الألوان والخطوط والأسهم واللغة وأكثر |
 | <img src="docs/images/ar/widget.jpg" alt="ودجت سطح المكتب" width="100%"> | <img src="docs/images/ar/about.jpg" alt="حول البرنامج" width="100%"> |
 | **ودجت سطح المكتب**: أمامك دائمًا دون أن يعطلك | **حول البرنامج**: الإصدار والتحديث والمطوّر |
+| <img src="docs/images/ar/taskbar.jpg" alt="شريط المهام" width="100%"> | <img src="docs/images/ar/arrows.jpg" alt="الأسهم" width="100%"> |
+| **شريط المهام**: السرعة بجانب الساعة، على شريط فاتح أو داكن | **الأسهم**: ستة عشر شكلًا، للبرنامج والودجت وشريط المهام |
+| <img src="docs/images/ar/colors.jpg" alt="الألوان" width="100%"> | <img src="docs/images/ar/accent.jpg" alt="لونك أنت" width="100%"> |
+| **الألوان**: لون واحد أو تدرج، للبرنامج كله | **لونك أنت**: اختر لونًا جاهزًا أو اصنع لونك |
+| <img src="docs/images/ar/block.jpg" alt="المنع" width="100%"> | <img src="docs/images/ar/languages.jpg" alt="اللغات" width="100%"> |
+| **المنع**: لعدد دقائق، أو حتى إعادة التشغيل، أو حتى تسمح له | **اللغات**: خمس لغات، والعربية من اليمين لليسار |
 
 <p align="center"><a href="docs/images/ar/README.md"><img src="https://raw.githubusercontent.com/Diagoo1/TrafficMonitor/badges/screens-ar.png" alt="شاهد كل الصور" height="58"></a></p>
 

@@ -70,6 +70,12 @@ Live speed on the desktop and in the taskbar, usage per program, a real speed te
 | **Light and dark**: follows Windows, or as you like | **Settings**: colours, fonts, arrows, language and more |
 | <img src="docs/images/en/widget.jpg" alt="Desktop widget" width="100%"> | <img src="docs/images/en/welcome.jpg" alt="Welcome" width="100%"> |
 | **Desktop widget**: always in sight, never in the way | **Welcome**: a short tour on the first start |
+| <img src="docs/images/en/taskbar.jpg" alt="Taskbar" width="100%"> | <img src="docs/images/en/arrows.jpg" alt="Arrows" width="100%"> |
+| **Taskbar**: the speeds beside the clock, on a light or dark taskbar | **Arrows**: sixteen styles, for the app, the widget and the taskbar |
+| <img src="docs/images/en/colors.jpg" alt="Colours" width="100%"> | <img src="docs/images/en/accent.jpg" alt="Your colour" width="100%"> |
+| **Colours**: one colour or a gradient, for the whole app | **Your colour**: pick a ready one or make your own |
+| <img src="docs/images/en/block.jpg" alt="Blocking" width="100%"> | <img src="docs/images/en/languages.jpg" alt="Languages" width="100%"> |
+| **Blocking**: for minutes, until a restart, or until you allow it | **Languages**: five, Arabic from right to left |
 
 <p align="center"><a href="docs/images/en/README.md"><img src="https://raw.githubusercontent.com/Diagoo1/TrafficMonitor/badges/screens-en.png" alt="See every screen" height="58"></a></p>
 

@@ -56,6 +56,30 @@ Past days in the pictures are sample data.
 
 ![Welcome](welcome.jpg)
 
+### Speed in the taskbar
+
+![Speed in the taskbar](taskbar.jpg)
+
+### Arrow styles
+
+![Arrow styles](arrows.jpg)
+
+### Colours
+
+![Colours](colors.jpg)
+
+### Choosing a colour
+
+![Choosing a colour](accent.jpg)
+
+### Blocking a program
+
+![Blocking a program](block.jpg)
+
+### Five languages
+
+![Five languages](languages.jpg)
+
 ### About
 
 ![About](about.jpg)
