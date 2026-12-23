@@ -1,0 +1,196 @@
+{
+ "en": {
+  "name": "Traffic Monitor",
+  "title": "Traffic Monitor: see your internet, live, on Windows",
+  "about": "Live upload and download speed, usage per program, blocking, a real speed test and a full history. Free for Windows 10 and 11.",
+  "get": "Download",
+  "other": "العربية",
+  "by": "Made with <i>❤</i> by <b>Tarek Sadek</b>",
+  "facts": "Free, for Windows 10 and 11",
+  "code": "Source on GitHub",
+  "scenes": [
+   [
+    "top",
+    "h1",
+    "See your internet, live",
+    "Live speed and the usage of every program, on Windows."
+   ],
+   [
+    "side",
+    "h2",
+    "Every number in its place",
+    "Speed, today, this month and your connection, clear layers in one window."
+   ],
+   [
+    "side",
+    "h2",
+    "Every program is a tower",
+    "The more it uses, the taller it stands. See who takes your internet at a glance."
+   ],
+   [
+    "side deep",
+    "h2",
+    "Turn the lights off on any of them",
+    "Only that program’s internet stops. It stays open, and the rest carry on."
+   ],
+   [
+    "side",
+    "h2",
+    "For as long as you choose",
+    "Fifteen minutes, until a restart, or until you allow it yourself."
+   ],
+   [
+    "side",
+    "h2",
+    "Allow it, and it’s back",
+    "With a full card of its own: speed, the last seven days and its connections."
+   ],
+   [
+    "side",
+    "h2",
+    "Every day, kept",
+    "By day, month, year and calendar, with the busiest day and the average."
+   ],
+   [
+    "side",
+    "h2",
+    "Set a limit, get a warning",
+    "Choose how much a day may use. Reach it, and you are told."
+   ],
+   [
+    "dial",
+    "h2",
+    "Your real speed",
+    ""
+   ],
+   [
+    "side",
+    "h2",
+    "And what does it mean?",
+    "Whether your line suits games, streaming and calls, with ping and packet loss."
+   ],
+   [
+    "side deep",
+    "h2",
+    "Speed, beside the clock",
+    "Inside the Windows taskbar, dark or light."
+   ],
+   [
+    "side",
+    "h2",
+    "And on the desktop too",
+    "A small window you can move anywhere, and sixteen arrow styles."
+   ],
+   [
+    "top",
+    "h2",
+    "In your colours",
+    ""
+   ],
+   [
+    "end",
+    "h2",
+    "Ready for your PC",
+    "",
+    "Download for Windows"
+   ]
+  ]
+ },
+ "ar": {
+  "name": "مراقب الشبكة",
+  "title": "مراقب الشبكة: الإنترنت بتاعك، قدام عينك، على ويندوز",
+  "about": "سرعة الرفع والتنزيل لحظة بلحظة، واستهلاك كل برنامج، والمنع من الإنترنت، واختبار سرعة حقيقي، وسجل كامل. مجاني لويندوز 10 و11.",
+  "get": "تحميل",
+  "other": "English",
+  "by": "صُنع بكل <i>❤</i> بواسطة <b>طارق صادق</b>",
+  "facts": "مجاني، لويندوز 10 و11",
+  "code": "الكود على GitHub",
+  "scenes": [
+   [
+    "top",
+    "h1",
+    "الإنترنت بتاعك، قدام عينك",
+    "السرعة لحظة بلحظة، واستهلاك كل برنامج، على ويندوز."
+   ],
+   [
+    "side",
+    "h2",
+    "كل رقم في مكانه",
+    "السرعة واليوم والشهر والاتصال، طبقات واضحة في نافذة واحدة."
+   ],
+   [
+    "side",
+    "h2",
+    "كل برنامج ليه برج",
+    "كل ما يستهلك أكتر، برجه يعلى. تعرف مين واخد الإنترنت من أول نظرة."
+   ],
+   [
+    "side deep",
+    "h2",
+    "اطفي النور عن أي واحد",
+    "إنترنت البرنامج ده بس هو اللي يقف. هو يفضل مفتوح، والباقي شغال عادي."
+   ],
+   [
+    "side",
+    "h2",
+    "وللمدة اللي تختارها",
+    "ربع ساعة، أو لحد إعادة التشغيل، أو لحد ما تسمح له بنفسك."
+   ],
+   [
+    "side",
+    "h2",
+    "واسمح له، يرجع في لحظة",
+    "وكارت كامل ليه: سرعته، وآخر سبع أيام، واتصالاته."
+   ],
+   [
+    "side",
+    "h2",
+    "كل يوم محفوظ",
+    "بالأيام والشهور والسنين والتقويم، ومعاهم أعلى يوم والمتوسط."
+   ],
+   [
+    "side",
+    "h2",
+    "حط حد، وهو ينبهك",
+    "حدد استهلاك اليوم، وأول ما توصله يوصلك تنبيه."
+   ],
+   [
+    "dial",
+    "h2",
+    "سرعتك الحقيقية",
+    ""
+   ],
+   [
+    "side",
+    "h2",
+    "والنتيجة معناها إيه؟",
+    "نتك ينفع للألعاب والبث والمكالمات ولا لأ، ومعاه البنج وفقدان الحزم."
+   ],
+   [
+    "side",
+    "h2",
+    "السرعة جنب الساعة",
+    "جوه شريط مهام ويندوز، داكن أو فاتح."
+   ],
+   [
+    "side",
+    "h2",
+    "وعلى سطح المكتب كمان",
+    "نافذة صغيرة تحركها براحتك، وستاشر شكل للأسهم."
+   ],
+   [
+    "top",
+    "h2",
+    "لونه على ذوقك",
+    ""
+   ],
+   [
+    "end",
+    "h2",
+    "جاهز على جهازك",
+    "",
+    "حمّل لويندوز"
+   ]
+  ]
+ }
+}

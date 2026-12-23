@@ -4,3 +4,4 @@ obj/
 artifacts/
 __pycache__/
 *.user
+node_modules/
