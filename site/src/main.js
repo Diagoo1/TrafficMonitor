@@ -9,26 +9,27 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches,$=s=>document
 let renderer;
 try{const t=document.createElement('canvas').getContext('webgl2');if(!t||q.has('flat'))throw 0;t.getExtension('WEBGL_lose_context')?.loseContext();
  renderer=new WebGLRenderer({canvas:$('#c'),alpha:true,antialias:true,stencil:false,powerPreference:'high-performance'})}catch{flat()}
-if(renderer)start();
+if(renderer)try{start()}catch(e){console.error(e);flat()}
 
 /* No WebGL: the same page with still pictures made from the same pieces. */
-function flat(){root.classList.add('flat');
+function flat(){if(root.classList.contains('flat'))return;root.classList.remove('on');root.classList.add('flat');
  const crop=(n,w)=>{const m=map[n],k=w/m.u[2],W=2048*k;const d=document.createElement('div');d.style.cssText=`width:${w}px;height:${m.u[3]*k}px;border-radius:${n==='card'||n==='widget'?22:12}px;background:url(${D[m.a]}) ${-m.u[0]*k}px ${-m.u[1]*k}px/${W}px ${W}px;margin:auto`;return d};
  const w=Math.min(innerWidth-40,640),s=$$('.beat');['w_dash','up','procs','','menu','card','h2','note','','sp','spd0','widget','w_cv',''].forEach((n,i)=>{if(map[n])s[i].append(crop(n,Math.min(w,{widget:370,card:460,menu:300,note:460,spd0:300}[n]||640)))})}
 
 function start(){
 const weak=q.has('weak')||(navigator.deviceMemory||8)<=3||(navigator.hardwareConcurrency||8)<=4;
 renderer.outputColorSpace=LinearSRGBColorSpace;renderer.setClearColor(0,0);
+const phone=matchMedia('(pointer:coarse)').matches&&Math.min(window.screen.width,window.screen.height)<600;
 const scene=new Scene,cam=new PerspectiveCamera(30,1,1,400);
-const st={dirty:true,idle:!weak&&!still,scale:1,min:.6,base:1,time:0};
+const st={dirty:true,idle:!weak&&!still,scale:1,min:phone?.5:.6,base:1,time:0};
 // the light of the room: two colours that every surface shares
 const TA={value:new Color('#5ccbea')},TB={value:new Color('#6f7fe8')};
 const own={blending:CustomBlending,blendSrc:OneFactor,blendDst:OneMinusSrcAlphaFactor};
 
 /* ---------- pictures ---------- */
 const tex={};let waiting=3;
-for(const k of ['A','B','C']){const i=new Image;i.onerror=()=>{renderer.setAnimationLoop(null);if(!root.classList.contains('flat'))flat()};i.onload=()=>{let src=i;if((navigator.deviceMemory||8)<=2){src=document.createElement('canvas');src.width=src.height=1024;src.getContext('2d').drawImage(i,0,0,1024,1024)}
- const t=tex[k];t.image=src;t.needsUpdate=true;if(!--waiting)ready()};
+for(const k of ['A','B','C']){const i=new Image;i.onerror=()=>{renderer.setAnimationLoop(null);flat()};i.onload=()=>{let src=i;if((navigator.deviceMemory||8)<=2){src=document.createElement('canvas');src.width=src.height=1024;src.getContext('2d').drawImage(i,0,0,1024,1024)}
+ const t=tex[k];t.image=src;t.needsUpdate=true;if(!--waiting)try{ready()}catch(e){console.error(e);renderer.setAnimationLoop(null);flat()}};
  const t=tex[k]=new Texture;t.flipY=false;t.minFilter=LinearMipmapLinearFilter;t.magFilter=LinearFilter;t.anisotropy=weak?2:Math.min(8,renderer.capabilities.getMaxAnisotropy());i.src=D[k]}
 
 const mesh=(g,m,p)=>{const o=new Mesh(g,m);o.frustumCulled=false;if(p)p.add(o);return o};
@@ -76,6 +77,7 @@ const rect=(w,h)=>geo({position:[[-w/2,-h/2,0,w/2,-h/2,0,w/2,h/2,0,-w/2,h/2,0],3
 const bez=mesh(plateGeo([0,0,1,1],15.9,10.3,.6,.01),flatMat({},'void main(){gl_FragColor=vec4(.012,.014,.018,1.);}'),lid);bez.position.set(0,5.3,.126);
 const wl=map.wall.u,screen=mesh(rect(15.3,9.56),flatMat({t:{value:tex.B},l:{value:0},b:{value:[wl[0]/2048,wl[1]/2048,wl[2]/2048,wl[3]/2048]}},'uniform sampler2D t;uniform vec4 b;uniform float l;varying vec2 v;void main(){gl_FragColor=vec4(texture2D(t,b.xy+vec2(v.x,1.-v.y)*b.zw).rgb*l,1.);}'),lid);screen.position.set(0,5.32,.14);
 desk.position.set(0,5.56,.17);desk.scale.setScalar(.79);lid.add(desk);
+deck.renderOrder=-1;screen.renderOrder=1;bez.renderOrder=2;for(const o of [body,lid.children[0]])o.renderOrder=3; // front to back
 const lg=map.logo.u,badge=mesh(plateGeo([lg[0]+6,lg[1]+6,lg[2]-12,lg[3]-12],2.5,2.5,1.25,.05),plateMat('B'),lid);badge.position.set(0,5.3,-.15);badge.rotation.y=Math.PI;
 
 /* ---------- light: all added on top, no real blur anywhere ---------- */
@@ -103,11 +105,12 @@ const logoU={o:{value:0}},logoGlow=add(rect(11,9.4),logoU,'varying vec2 v;void m
 // the programs page on the screen, a sharp taskbar, and the city on the keys
 const onLid=(k,w,x,y,z)=>{const m=map[k],h=w*m.u[3]/m.u[2],o=mesh(plateGeo(m.u,w,h,.02,.01),plateMat(m.a),lid);o.position.set(x,y,z);return o};
 const procs=onLid('procs',11.71,0,5.56,.36),barP=onLid('bar',6.156,15.3/2-3.078,5.32-4.78+.285,.16);
-const G=map.procsGB||[],town=city({parent:lap,TA,TB,own,mesh,rect,add,weak,redraw:()=>{st.dirty=true},apps:[['Chrome',rtl?2.75:2.78,-9,-3],['Visual Studio',4.25,9,-15],['Download Manager',2.93,-27,-15],['Claude',2.69,21,-9]]});
+procs.renderOrder=-1;
+const town=city({parent:lap,TA,TB,own,mesh,rect,add,weak,redraw:()=>{st.dirty=true},apps:[['Chrome',rtl?2.75:2.78,-9,-3],['Visual Studio',4.25,9,-15],['Download Manager',2.93,-27,-15],['Claude',2.69,21,-9]]});
 
 /* ---------- direction ---------- */
-const C={x:0,y:0,z:0,tx:0,ty:0,tz:0,sx:0,sy:0,p:1},L={open:1,y:0,ry:0,on:1,rx:0},I={open:0,on:0},F={halo:0,hs:20,hy:5,beam:0,block:0,sh:0,shr:.6,tun:0,gz:0,g:0,gv:0,flow:0,look:0,ring:0,logo:.25,rise:0,off:0,sign:0,near:0,pr:0,hi:0,hk:0,warm:0};
-const amber=['#ffb454','#ff6a4d'].map(c=>new Color(c)),B=[0,1,2,3,4,5,6,7.55,8.6,9.6,10.7,11.7,12.7,14.56],LEN=14.8;
+const C={x:0,y:0,z:0,tx:0,ty:0,tz:0,sx:0,sy:0,p:1},L={open:1,y:0,ry:0,on:1,rx:0},I={open:0,on:0},F={halo:0,hs:20,hy:5,beam:0,block:0,sh:0,shr:.6,tun:0,gz:0,g:0,gv:0,flow:0,look:0,ring:0,logo:.25,rise:0,off:0,sign:0,near:0,pr:0,hi:0,hk:0,warm:0,love:0};
+const rose=['#ff5a78','#9a6bff'].map(c=>new Color(c)),amber=['#ffb454','#ff6a4d'].map(c=>new Color(c)),B=[0,1,2,3,4,5,6,7.55,8.6,9.6,10.7,11.7,12.7,14.56,16],LEN=16.5;
 const tints=[['#5ccbea','#6f7fe8'],['#a78bfa','#ec5fb8'],['#3ddc97','#22b8cf'],['#ffb454','#f2637e']].map(t=>t.map(c=>new Color(c)));
 let wide=true,tl,size=[1,1],far=1;
 const spread=n=>{let h=7;for(const c of n)h=(h*31+c.charCodeAt(0))%997;return h/997};
@@ -127,11 +130,12 @@ const shots=()=>{const side=wide?.215*dir:0,up=wide?0:-.17,A={tz:0,p:1};return[
  {x:4.6-2.4*dir,y:3.6,z:wide?6.4:7,tx:wide?4.4:5.3,ty:2.5,tz:-5.4,sx:side,sy:up,p:.55},
  {x:0,y:12.5,z:31,tx:0,ty:4.6,sx:side,sy:up},
  {x:0,y:5.4,z:31,tx:0,ty:5,sx:0,sy:wide?.11:.02},
- {x:0,y:wide?30:33,z:wide?21:23,tx:0,ty:.3,sx:0,sy:wide?-.175:-.13}].map(o=>({...A,...o}))};
+ {x:0,y:wide?30:33,z:wide?21:23,tx:0,ty:.3,sx:0,sy:wide?-.175:-.13},
+ {x:0,y:wide?20:22,z:wide?34:36,tx:0,ty:3,sx:0,sy:0}].map(o=>({...A,...o}))};
 const words=$$('.beat').map(b=>[...b.querySelectorAll('h1,h2')].flatMap(h=>{const w=h.textContent.split(' ');h.textContent='';return w.flatMap((x,i)=>{const s=document.createElement('span');s.textContent=x;h.append(s,i<w.length-1?' ':'');return[s]})}));
 const acts=[];
 function build(){const at=tl?.scrollTrigger.progress||0;if(tl){tl.scrollTrigger.kill();tl.kill()}
- const S=shots();Object.assign(C,S[0]);Object.assign(L,{open:1,y:0,ry:0,on:1,rx:0});Object.assign(F,{halo:.5,hs:21,hy:5,beam:0,block:0,sh:0,shr:.6,tun:0,gz:0,g:0,gv:0,flow:0,look:0,ring:0,logo:.25,rise:0,off:0,sign:0,near:0,pr:0,hi:0,hk:0,warm:0,lk:0});
+ const S=shots();Object.assign(C,S[0]);Object.assign(L,{open:1,y:0,ry:0,on:1,rx:0});Object.assign(F,{halo:.5,hs:21,hy:5,beam:0,block:0,sh:0,shr:.6,tun:0,gz:0,g:0,gv:0,flow:0,look:0,ring:0,logo:.25,rise:0,off:0,sign:0,near:0,pr:0,hi:0,hk:0,warm:0,love:0,lk:0});
  for(const n of names)Object.assign(P[n].s,home[n]?inScreen(n):{x:0,y:-4,z:-10,rx:.8,ry:0,rz:0,k:.6,o:0,l:1});
  tl=gsap.timeline({defaults:{ease:'power2.inOut',lazy:false},onUpdate(){st.dirty=true},scrollTrigger:{trigger:'#track',start:'top top',end:'bottom bottom',scrub:still?true:.9}});
  const to=(o,v,t,d,e)=>tl.to(o,{...v,duration:d,...(e?{ease:e}:{})},t);
@@ -153,7 +157,7 @@ function build(){const at=tl?.scrollTrigger.progress||0;if(tl){tl.scrollTrigger.
  // 5 -> 6 the days, the months and the calendar, one behind the other
  to(F,{beam:0},5.42,.16,'none');to(P.card.s,{z:34,o:0,rz:.25*dir},5.4,.34,'power2.in');to(C,S[6],5.42,.6);to(F,{hk:1},5.55,.42,'power3.out');to(F,{hi:1},6.28,.3);to(F,{hi:2},6.76,.3);
  // 6 -> 7 the daily limit: the ring fills, the room turns warm, the warning comes
- to(F,{hk:0},7.02,.28,'power2.in');to(C,S[7],6.98,.56);tl.set(F,{gv:0},LEN-.01);to(F,{g:1},7.2,.2,'none');to(F,{gv:1},7.26,.44,'power1.inOut');to(F,{warm:1},7.4,.3,'none');tl.set(P.note.s,{x:0,y:3.2,z:3,k:.7,rx:.5},7.4);to(P.note.s,{y:4.5,z:1,k:1,rx:0,o:1},7.62,.16,'back.out(1.6)');
+ to(F,{hk:0},7.02,.28,'power2.in');to(C,S[7],6.98,.56);tl.set(F,{gv:0},7.1);to(F,{g:1},7.2,.2,'none');to(F,{gv:1},7.26,.44,'power1.inOut');to(F,{warm:1},7.4,.3,'none');tl.set(P.note.s,{x:0,y:3.2,z:3,k:.7,rx:.5},7.4);to(P.note.s,{y:4.5,z:1,k:1,rx:0,o:1},7.62,.16,'back.out(1.6)');
  to(P.note.s,{y:9,z:14,o:0},8.0,.24,'power2.in');to(F,{g:0},8.0,.16,'none');to(F,{warm:0},8.04,.3,'none');tl.set(F,{gv:0},8.2);
  // 7 -> 8 into the tunnel
  to(C,S[8],8.02,.5);to(F,{tun:1},8.1,.25,'none');to(F,{g:1},8.28,.2,'none');to(F,{gv:.86},8.32,.62,'power2.out');to(F,{gz:2.6},8.1,1.15,'none');to(F,{hs:24,halo:.55},8.2,.3);
@@ -171,9 +175,12 @@ function build(){const at=tl?.scrollTrigger.progress||0;if(tl){tl.scrollTrigger.
  // 12 -> 13 back into the laptop, and it closes
  for(const n in home)tl.set(P[n].s,inScreen(n),13.72);tl.set(L,{ry:-.5*dir,rx:0,y:-24},13.72);
  to(F,{lk:0},13.8,.3,'power2.in');to(F,{look:0},14.1,.3,'none');to(C,S[13],13.85,.6);to(L,{y:0,ry:Math.PI+.13*dir},13.9,.62,'power3.out');to(L,{open:0,on:0},14.2,.42);to(F,{logo:1},14.48,.2);to(F,{hs:27,hy:-1,halo:.75},14.2,.4);
- tl.to({},{duration:.01},7.1);
+ // 13 -> 14 the laptop leaves, the room warms, and a pulse draws itself up to the heart
+ to(C,S[14],15.3,.6);to(L,{y:-26,ry:Math.PI-.5*dir},15.3,.55,'power2.in');to(F,{logo:.25},15.3,.3);to(F,{love:1},15.4,.45,'none');to(F,{hs:30,hy:2,halo:.7},15.4,.45);
+ tl.fromTo('.pulse .l',{strokeDashoffset:1},{strokeDashoffset:0,duration:.4,ease:'power1.inOut'},15.68).fromTo('.pulse .r',{strokeDashoffset:1},{strokeDashoffset:0,duration:.34,ease:'power1.out'},16.06).fromTo('.heart',{scale:0},{scale:1,duration:.2,ease:'back.out(2.2)'},16);
+ tl.to({},{duration:.01},LEN-.01);
  // words
- $$('.beat').forEach((b,i)=>{const a=B[i]-(i&&i<13?.12:0),z=i===13?0:i===12?13.75:i?B[i+1]-.58:.28,rest=[...b.querySelectorAll('.in')];
+ $$('.beat').forEach((b,i)=>{const a=B[i]-(i&&i<13?.12:i===14?.16:0),z=i===14?0:i===13?15.3:i===12?13.75:i?B[i+1]-.58:.28,rest=[...b.querySelectorAll('.in')];
   if(i){tl.fromTo(words[i],{y:46,opacity:0},{y:0,opacity:1,duration:.2,stagger:.035,ease:'power3.out',immediateRender:true},a);if(rest.length)tl.fromTo(rest,{y:24,opacity:0},{y:0,opacity:1,duration:.18,stagger:.05,ease:'power2.out',immediateRender:true},a+.1)}
   acts[i]={b,a:i?a-.01:-1,z:z||99,s:''}});
  st.dirty=true;ScrollTrigger.refresh()}
@@ -184,15 +191,15 @@ function apply(){renderer.setPixelRatio(st.base*st.scale);renderer.setSize(size[
 let lw=innerWidth,lh=innerHeight;addEventListener('resize',()=>{if(innerWidth===lw&&Math.abs(innerHeight-lh)<140)return;lw=innerWidth;lh=innerHeight;resize();build()});
 
 /* ---------- drawing ---------- */
-const num=$('#num'),bg=$$('#bg i'),bar=$('#bar i'),dots=$$('nav a');let mx=0,my=0,cx=0,cy=0,shown='',dot=-1,acc=[],last=0,good=0,drawn=0,drawAt=0,bgs='';
+const num=$('#num'),bg=$$('#bg i'),bar=$('#bar i'),dots=$$('nav a');let mx=0,my=0,cx=0,cy=0,shown='',dot=-1,acc=[],last=0,good=0,wasLive=false,drawn=0,drawAt=0,bgs='';
 if(!weak&&!still&&matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
 const V=new Vector3,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function frame(time){const dt=last?time-last:16;last=time;const moving=Math.abs(mx-cx)+Math.abs(my-cy)>.002;
- if(!(st.dirty||st.idle||moving)||document.hidden){drawAt=0;return}if(!st.dirty&&!moving&&time-drawAt<14)return;
+ if(!(st.dirty||st.idle||moving)||document.hidden){drawAt=0;return}if(!st.dirty&&!moving&&time-drawAt<(phone?30:14))return;const live=st.dirty; // between scrolls a phone rests at half the pace
  cx+=(mx-cx)*.05;cy+=(my-cy)*.05;if(st.idle)st.time+=Math.min(dt,50)/1000;const t=st.time;st.dirty=false;
  // room light
- const k=clamp(F.look,0,3),a=Math.min(2,k|0),m=k-a;TA.value.lerpColors(tints[a][0],tints[a+1][0],m);TB.value.lerpColors(tints[a][1],tints[a+1][1],m);if(F.warm>.001){TA.value.lerp(amber[0],F.warm);TB.value.lerp(amber[1],F.warm)}
- const b=bg.map((_,i)=>clamp(1-Math.abs(k-i),0,1).toFixed(2)),bj=b.join();if(bj!==bgs){bgs=bj;bg.forEach((e,i)=>{e.style.opacity=b[i]})}
+ const k=clamp(F.look,0,3),a=Math.min(2,k|0),m=k-a;TA.value.lerpColors(tints[a][0],tints[a+1][0],m);TB.value.lerpColors(tints[a][1],tints[a+1][1],m);if(F.warm>.001){TA.value.lerp(amber[0],F.warm);TB.value.lerp(amber[1],F.warm)}if(F.love>.001){TA.value.lerp(rose[0],F.love);TB.value.lerp(rose[1],F.love)}
+ const b=bg.map((_,i)=>clamp(1-Math.abs(k-i),0,1).toFixed(2)),bj=b.join();if(bj!==bgs){bgs=bj;bg.forEach((e,i)=>{e.style.opacity=b[i];e.style.visibility=+b[i]?'visible':'hidden'})}
  // camera
  const f=far**C.p;V.set(C.x-C.tx,C.y-C.ty,C.z-C.tz).multiplyScalar(f);const yaw=cx*.16+Math.sin(t*.31)*.018,c=Math.cos(yaw),s=Math.sin(yaw);cam.position.set(C.tx+V.x*c+V.z*s,C.ty+V.y-cy*3*f+Math.sin(t*.43)*.16,C.tz-V.x*s+V.z*c);cam.lookAt(C.tx,C.ty,C.tz);
  cam.setViewOffset(size[0],size[1],-C.sx*size[0],-C.sy*size[1],size[0],size[1]);
@@ -203,23 +210,29 @@ function frame(time){const dt=last?time-last:16;last=time;const moving=Math.abs(
   else if(n[0]==='a'){const j=n.split('_'),i=+j[0].slice(1),r=F.ring,w=clamp(r*1.5-i*.03,0,1),u=clamp(r-1,0,1),an=i/16*6.283+r*2.2+t*.12,R=(wide?7.9:6.6)*(2.2-1.2*w+u*2);x=Math.cos(an)*R+(+j[1]?.8:-.8)*(wide?1:.75);const zz=Math.sin(an)*R;z=zz;y=(wide?2.4:3)+Math.sin(an*2+t*.4)*.3-(1-w)*6;rx=-.32;ry=0;al=w*(1-u);li=.45+.55*clamp((zz+R)/(R*1.4),0,1);kk=wide?.82:.62}
   o.visible=al>.01&&(!home_||lap.visible||s.z>1);if(!o.visible)continue;o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.scale.setScalar(kk);o.updateMatrix();const M=o.material,tr=al<.995;if(M.transparent!==tr){M.transparent=tr;M.depthWrite=!tr}M.uniforms.o.value=al;M.uniforms.l.value=li}
  // light
- const pv=clamp(F.pr,0,1);procs.visible=lap.visible&&pv>.01;if(procs.visible){const M=procs.material,tr=pv<.995;M.transparent=tr;M.uniforms.o.value=pv;M.uniforms.l.value=on*(1-.5*F.sign-.15*F.near)}barP.material.uniforms.l.value=on;lap.updateMatrixWorld();town.update(t+F.flow,cam,F,wide);
+ const pv=clamp(F.pr,0,1);procs.visible=lap.visible&&pv>.01;if(procs.visible){const M=procs.material,tr=pv<.995;M.transparent=tr;M.uniforms.o.value=pv;M.uniforms.l.value=on*(1-.5*F.sign-.15*F.near)}barP.material.uniforms.l.value=on;lap.updateMatrixWorld();town.update(t+F.flow,cam,F,wide);deck.visible=F.rise<.995;
  logoU.o.value=F.logo*.5;logoGlow.visible=lap.visible&&F.logo>.3; haloU.o.value=F.halo*(.25+.75*Math.max(I.on,0));haloU.s.value=F.hs;haloU.p.value.set(0,F.hy,-7);halo.visible=true;
  beams.visible=F.beam>.01;beamU.o.value=F.beam;beamU.b.value=F.block;beamU.t.value=F.flow+t*(1-F.block*.8);beamU.px.value=wide?0:.7;shield.visible=F.sh>.01;shieldU.o.value=F.sh*(.85+.15*Math.sin(t*3));shieldU.r.value=F.shr;
  tunnel.visible=F.tun>.01;tunU.o.value=F.tun;tunU.v.value=F.gv;tunU.z.value=F.gz*.55+t*.05*(1+F.gv*3);gauge.visible=F.g>.01;gaugeU.o.value=F.g;gaugeU.v.value=F.gv+Math.sin(t*7)*.0025*F.gv;dustU.t.value=t+F.flow;
  const v=(F.gv/.86*94.3).toFixed(1);if(v!==shown)num.textContent=shown=v;
- {const now=tl.time();for(const o of acts){const on=now>=o.a&&now<o.z+.16,k=on?clamp((now-o.z)/.16,0,1)**2:1,s=on?k.toFixed(3):'x';if(s!==o.s){o.s=s;o.b.style.visibility=on?'visible':'hidden';o.b.style.opacity=on?1-k:0;o.b.style.translate=k&&on?`0 ${(-60*k).toFixed(1)}px`:''}}}
+ {const now=tl.time();for(const o of acts){const on=now>=o.a&&now<o.z+.16,k=on?clamp((now-o.z)/.16,0,1)**2:1,s=on?k.toFixed(3):'x';if(s!==o.s){o.s=s;o.b.style.visibility=on?'visible':'hidden';o.b.classList.toggle('live',on);o.b.style.opacity=on?1-k:0;o.b.style.translate=k&&on?`0 ${(-60*k).toFixed(1)}px`:''}}}
  const pr=tl.scrollTrigger.progress;bar.style.transform=`scaleX(${pr.toFixed(4)})`;const d=B.reduce((q,b,i)=>pr*LEN>=b-.35?i:q,0);if(d!==dot){dots[dot]?.removeAttribute('aria-current');dots[dot=d]?.setAttribute('aria-current','true')}
  renderer.render(scene,cam);drawn++;
- // the resolution follows the device: down quickly when it struggles, up slowly
- if(drawAt&&dt<250){acc.push(dt);if(acc.length>=30){const avg=acc.reduce((x,y)=>x+y)/acc.length;acc=[];st.fps=1000/avg;
-  if(avg>19.5){good=0;if(st.scale>st.min){st.scale=Math.max(st.min,st.scale*.82);apply()}else if(dust.visible)dust.visible=false;else st.idle=false}
-  else if(avg<17.2&&++good>8&&st.scale<1&&!st.top){good=0;st.scale=Math.min(1,st.scale*1.12);st.top=(st.ups=(st.ups||0)+1)>3;apply()}}}
+ // the quality was chosen before the start; it drops while moving only if it must, and rises only at rest, where a change is not felt
+ if(!live)acc.length=0;else if(wasLive&&dt<250){acc.push(dt);if(acc.length>=24){const m=[...acc].sort((x,y)=>x-y),avg=m.slice(0,20).reduce((x,y)=>x+y)/20;acc=[];st.fps=1000/avg;
+  if(avg>20){good=0;if(st.scale>st.min){st.scale=Math.max(st.min,st.scale*(avg>28?.68:.82));st.drops=(st.drops||0)+1;apply()}else if(!st.light){st.light=true;dust.visible=false;town.light()}else st.idle=false}else if(avg<17.2)good++}}
+ if(!live&&good>6&&st.scale<1&&!st.drops){good=0;st.scale=Math.min(1,st.scale*1.15);apply()}
+ wasLive=live;
  drawAt=time}
+// draws the two heaviest scenes out of sight and picks the resolution this device can hold
+function tune(){const gl=renderer.getContext(),px=new Uint8Array(4),p0=tl.progress(),i0={...I};Object.assign(I,{open:1,on:1});let worst=0;st.scale=.5;apply(); // on a small picture, so that it is quick on a slow device
+ for(const at of [2.25,3.3]){tl.progress(at/LEN);let best=1e3;for(let n=0;n<5;n++){st.dirty=true;const a=performance.now();frame(a);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);if(n)best=Math.min(best,performance.now()-a);if(n&&best>40)break}worst=Math.max(worst,best)}
+ st.cost=worst;tl.progress(p0);Object.assign(I,i0);const room=phone?10:12;st.scale=Math.max(st.min,Math.min(1,.5*Math.sqrt(room/worst)));apply();if(worst>25){st.light=true;dust.visible=false;town.light()}
+ last=0;drawAt=0;acc=[];good=0;wasLive=false;st.dirty=true}
 function ready(){resize();build();
  // send everything to the graphics card now, not in the middle of the scroll
  renderer.initTexture(tex.A);renderer.initTexture(tex.B);renderer.initTexture(tex.C);scene.traverse(o=>{o.userData.v=o.visible;o.visible=true});renderer.compile(scene,cam);renderer.render(scene,cam);scene.traverse(o=>{o.visible=o.userData.v});
- renderer.setAnimationLoop(frame);root.classList.add('on');const go=()=>{st.dirty=true};
+ tune();renderer.setAnimationLoop(frame);root.classList.add('on');const go=()=>{st.dirty=true};
  if(still||scrollY>200)Object.assign(I,{open:1,on:1});else gsap.timeline({onUpdate:go}).to(I,{open:1,duration:1.7,ease:'power3.inOut'},.15).to(I,{on:1,duration:.7,ease:'power2.out'},1.05)}
-dots.forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();const T=(i===13?LEN:i?B[i]+.14:0)/LEN;scrollTo({top:T*($('#track').offsetHeight-innerHeight),behavior:still?'auto':'smooth'})}));
-if(q.has('test'))window.TM={len:LEN,F,C,st,renderer,drawn:()=>drawn,tl:()=>tl,I}}
+dots.forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();const T=(i===14?LEN:i===13?14.95:i?B[i]+.14:0)/LEN;scrollTo({top:T*($('#track').offsetHeight-innerHeight),behavior:still?'auto':'smooth'})}));
+if(q.has('test'))window.TM={tune,len:LEN,F,C,st,renderer,drawn:()=>drawn,tl:()=>tl,I}}

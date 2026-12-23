@@ -5,7 +5,6 @@
   "about": "Live upload and download speed, usage per program, blocking, a real speed test and a full history. Free for Windows 10 and 11.",
   "get": "Download",
   "other": "العربية",
-  "by": "Made with <i>❤</i> by <b>Tarek Sadek</b>",
   "facts": "Free, for Windows 10 and 11",
   "code": "Source on GitHub",
   "scenes": [
@@ -93,7 +92,18 @@
     "Ready for your PC",
     "",
     "Download for Windows"
+   ],
+   [
+    "sign",
+    "h2",
+    "Tarek Sadek",
+    ""
    ]
+  ],
+  "sign": [
+   "Made with",
+   "by",
+   "Tarek Sadek"
   ]
  },
  "ar": {
@@ -102,7 +112,6 @@
   "about": "سرعة الرفع والتنزيل لحظة بلحظة، واستهلاك كل برنامج، والمنع من الإنترنت، واختبار سرعة حقيقي، وسجل كامل. مجاني لويندوز 10 و11.",
   "get": "تحميل",
   "other": "English",
-  "by": "صُنع بكل <i>❤</i> بواسطة <b>طارق صادق</b>",
   "facts": "مجاني، لويندوز 10 و11",
   "code": "الكود على GitHub",
   "scenes": [
@@ -190,7 +199,18 @@
     "جاهز على جهازك",
     "",
     "حمّل لويندوز"
+   ],
+   [
+    "sign",
+    "h2",
+    "طارق صادق",
+    ""
    ]
+  ],
+  "sign": [
+   "صُنع بكل",
+   "بواسطة",
+   "طارق صادق"
   ]
  }
 }
