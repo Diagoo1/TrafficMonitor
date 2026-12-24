@@ -14,7 +14,8 @@ function tick(){if(!run)return;const t=view.time(),{to,fwd}=run;
  if(at===8){const x=Math.max(0,Math.min(1,(t-8.32)/.62));num.textContent=(94.3*(1-(1-x)**3)).toFixed(1)}
  if(fwd?t>=to-.004:t<=to+.004){words(at);run=null;return}requestAnimationFrame(tick)}
 function play(fwd){const had=run;run={to:E[at],fwd};view.play(run.to,1);if(!had)requestAnimationFrame(tick)}
-function go(i){i=Math.max(0,Math.min(N,i));if(!view||busy||i===at)return;
+function go(i){i=Math.max(0,Math.min(N,i));if(busy||i===at)return;
+ if(!view){at=i;mark();if(i===8)num.textContent='94.3';words(i);return} // the picture is still on its way: the words do not wait for it
  if(run&&(run.fwd?view.time()<B[at]+.12:view.time()>E[at]+.45)&&Math.abs(i-at)===1){next=i-at;view.hurry();return} // still on its way: finish quicker, then go on
  const from=at,fwd=i>at;at=i;next=0;mark();words(-1);
  if(Math.abs(i-from)>1||still||(!fwd&&view.film)){busy=true;run=null;root.classList.add('jump');setTimeout(async()=>{const whole=!still&&i&&(fwd||Math.abs(i-from)>1);await view.set(whole?B[i]-.3:E[i]);root.classList.remove('jump');busy=false;if(whole)play(true);else{if(i===8)num.textContent='94.3';words(i)}},still?0:230)}
@@ -33,7 +34,7 @@ dots.forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();go(i)}));
 $('.logo').addEventListener('click',e=>{e.preventDefault();flatNow()?scrollTo(0,0):go(0)});
 
 /* ---------- the picture ---------- */
-const on=v=>{view=v;root.classList.add('on');mark();if(run){run=null;play(true)}};
+const on=v=>{view=v;root.classList.add('on');mark();if(run?.fwd){run=null;play(true)}else{run=null;words(at);if(at)v.set(E[at])}};
 // a film of the scenes: INTRO seconds of the laptop opening, then K seconds for each step of the timeline
 function film(t=0){if(flatNow())return;root.classList.add('film');root.classList.remove('on');const v=$('#v');let end=null,wide;const pick=()=>{const w=innerWidth/innerHeight>1.05;if(w===wide)return;const p=wide===undefined?null:v.currentTime;wide=w;v.src=D.films[w?0:1];if(p!==null){v.currentTime=p;end=null}};
  const time=()=>Math.max(0,(v.currentTime-INTRO)/K),stop=()=>{if(end===null)return;if(v.currentTime>=end-.02){v.pause();end=null}else(v.requestVideoFrameCallback?.bind(v)||requestAnimationFrame)(stop)};
