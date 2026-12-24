@@ -28,8 +28,8 @@ public sealed unsafe class TaskbarWidget : IDisposable
     private uint _threadId;
     private volatile bool _closing;
     private volatile NetworkSample? _sample;
-    private nint _hwnd, _taskbar, _tooltip;
-    private string _tooltipText = "";
+    private nint _hwnd, _taskbar;
+    private TaskbarTip? _tip;
     private (string, string, int, int, bool, bool, bool, string) _drawn;
 
     public event Action? MenuRequested;
@@ -68,7 +68,7 @@ public sealed unsafe class TaskbarWidget : IDisposable
             if (msg.Hwnd == 0 && msg.Message is WM_REFRESH or Native.WM_TIMER) Tick();
             else { Native.TranslateMessage(ref msg); Native.DispatchMessage(ref msg); }
         }
-        if (_tooltip != 0) Native.DestroyWindow(_tooltip);
+        _tip?.Dispose();
         if (_hwnd != 0) Native.DestroyWindow(_hwnd);
     }
 
@@ -85,7 +85,9 @@ public sealed unsafe class TaskbarWidget : IDisposable
 
     private void Attach()
     {
-        _hwnd = _tooltip = 0;
+        _hwnd = 0;
+        _tip?.Dispose();
+        _tip = null;
         _drawn = default;
         _taskbar = Native.FindWindow("Shell_TrayWnd", null);
         if (_taskbar == 0) return;
@@ -96,7 +98,7 @@ public sealed unsafe class TaskbarWidget : IDisposable
             Log.Info($"Taskbar widget: CreateWindowEx failed, error {Marshal.GetLastWin32Error()}");
             return;
         }
-        CreateTooltip();
+        _tip = new TaskbarTip(_hwnd, _taskbar);
     }
 
     private void Draw()
@@ -125,7 +127,7 @@ public sealed unsafe class TaskbarWidget : IDisposable
         if (!horizontal) width = Math.Min(width, bar.Width);
 
         var (x, y) = Position(bar, width, height, scale, horizontal);
-        UpdateTooltipText(sample);
+        _tip?.Update(s.TaskbarShowToolTip && sample is not null ? App.TooltipText(sample) : null, light, Native.GetDpiForWindow(_taskbar), Loc.IsRtl);
 
         var state = (first, second, width, height, light, s.TaskbarShowArrows, s.TaskbarSwapUpDown, $"{s.AccentColor}{s.AccentColor2}{s.ArrowStyle}");
         if (state != _drawn)
@@ -226,38 +228,11 @@ public sealed unsafe class TaskbarWidget : IDisposable
         }
     }
 
-    // ---------- tooltip ----------
-    private const uint TTM_SETMAXTIPWIDTH = 0x418, TTM_ADDTOOL = 0x432, TTM_UPDATETIPTEXT = 0x439, TTM_ACTIVATE = 0x401;
-
-    private Native.TOOLINFO ToolInfo(string text) => new()
-    {
-        Size = Marshal.SizeOf<Native.TOOLINFO>(), Flags = 0x1 | 0x10 /* whole window, subclass */, Hwnd = _hwnd, Id = _hwnd, Text = text,
-    };
-
-    private void CreateTooltip()
-    {
-        _tooltip = Native.CreateWindowEx(Native.WS_EX_TOPMOST, "tooltips_class32", null, Native.WS_POPUP | 0x3, 0, 0, 0, 0, _hwnd, 0, 0, 0);
-        _tooltipText = " ";
-        var info = ToolInfo(_tooltipText);
-        Native.SendMessage(_tooltip, TTM_ADDTOOL, 0, ref info);
-        Native.SendMessage(_tooltip, TTM_SETMAXTIPWIDTH, 0, 400);
-    }
-
-    private void UpdateTooltipText(NetworkSample? sample)
-    {
-        Native.SendMessage(_tooltip, TTM_ACTIVATE, _settings.TaskbarShowToolTip && sample is not null ? 1 : 0, 0);
-        if (sample is null) return;
-        var text = App.TooltipText(sample);
-        if (text == _tooltipText) return;
-        _tooltipText = text;
-        var info = ToolInfo(text);
-        Native.SendMessage(_tooltip, TTM_UPDATETIPTEXT, 0, ref info);
-    }
-
     private nint Handle(nint hwnd, uint msg, nint w, nint l)
     {
         switch (msg)
         {
+            case Native.WM_NOTIFY when _tip?.Notify(l) == true: return 1; // placed
             case Native.WM_MOUSEACTIVATE: return 3; // never take focus from the user's window
             case Native.WM_RBUTTONUP: MenuRequested?.Invoke(); return 0;
             case Native.WM_LBUTTONDBLCLK: DoubleClicked?.Invoke(); return 0;

@@ -119,7 +119,7 @@ Your history stays on your computer.
 With Visual Studio and [Inno Setup 6](https://jrsoftware.org/isinfo.php):
 
 ```powershell
-pwsh tools\build-release.ps1 -Version 2.0.0
+pwsh tools\build-release.ps1 -Version 2.0.1
 ```
 
 The setup file appears in `artifacts\release`. To publish an update, use a higher version and attach the file, with the same name, to a release tagged `v` + version.

@@ -2,6 +2,11 @@
 
 [Back](README.md) · [عربي](CHANGELOG.ar.md)
 
+## 2.0.1
+- **Details over the taskbar speeds** now look like those of Windows: dark or light with your theme, in one steady place above the taskbar.
+- **Arabic** in these details reads in the right order, from the right.
+- **Clearer name** for the setting that hides the icon: "Show the icon next to the clock".
+
 ## 2.0.0
 - **A new app from the ground up.** Windows 11 design, also on Windows 10, with a welcome screen and a short tour.
 - **Usage per program:** today, this month and the last seven days, even for the time the app was closed.

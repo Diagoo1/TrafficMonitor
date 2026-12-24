@@ -1,5 +1,5 @@
 # Builds the setup file of a GitHub release into artifacts\release. -Portable also makes the one-file exe.
-# Usage: pwsh tools\build-release.ps1 -Version 2.0.0     Needs Visual Studio and Inno Setup 6.
+# Usage: pwsh tools\build-release.ps1 -Version 2.0.1     Needs Visual Studio and Inno Setup 6.
 param([Parameter(Mandatory)][version]$Version, [switch]$Portable, [int]$Processors = 2)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot

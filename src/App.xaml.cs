@@ -133,7 +133,11 @@ public partial class App : Application
     public static string TooltipText(NetworkSample s)
     {
         var settings = Current.Settings;
-        return $"↑ {Format.Speed(s.Upload, settings)}\n↓ {Format.Speed(s.Download, settings)}\n{Loc.T("Common_Today")}: {Format.Size(s.TodayTotal)}";
+        // Arabic: each line runs from the right, but a number and its unit stay together from the left
+        string Value(string text) => Loc.IsRtl ? $"\u202A{text}\u202C" : text;
+        string Line(string text) => Loc.IsRtl ? $"\u202B{text}\u202C" : text;
+        return Line("↑ " + Value(Format.Speed(s.Upload, settings))) + "\n" + Line("↓ " + Value(Format.Speed(s.Download, settings))) + "\n"
+            + Line($"{Loc.T("Common_Today")}: {Value(Format.Size(s.TodayTotal))}");
     }
 
     public static void FlushHistory()

@@ -1,6 +1,6 @@
 ; Makes TrafficMonitor-Setup.exe. Use tools\build-release.ps1, which passes Version, Source and Output.
 #ifndef Version
-  #define Version "2.0.0"
+  #define Version "2.0.1"
 #endif
 [Setup]
 #ifdef TestBuild
