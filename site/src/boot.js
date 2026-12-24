@@ -1,9 +1,12 @@
 // Runs the page: one scroll, swipe or key is one whole scene. The picture behind the words comes from main.js (3D) or,
 // where the graphics are too slow for that, from a film of the same scenes. If neither works, a plain page with pictures is shown.
 const D=window.DATA,q=new URLSearchParams(location.search),root=document.documentElement,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches,{K,INTRO,B,E}=require('./times.json'),N=B.length-1;
+// a device that asks for less motion gets still pictures, and a button to turn the motion on for this site
+let wanted=false;try{wanted=!!localStorage.motion}catch(e){}
+const still=!wanted&&matchMedia('(prefers-reduced-motion: reduce)').matches,{K,INTRO,B,E}=require('./times.json'),N=B.length-1;
 const beats=$$('.beat'),dots=$$('nav a'),bar=$('#bar i'),num=$('#num');
 let view=null,at=0,shown=0,run=null,next=0,busy=false;
+root.classList.toggle('still',still);$('#motion').addEventListener('click',()=>{try{localStorage.motion=1}catch(e){}location.reload()});
 beats.forEach((b,n)=>{if(n)for(const h of b.querySelectorAll('h1,h2')){const w=h.textContent.split(' ');h.textContent='';w.forEach((x,i)=>{const s=document.createElement('span');s.textContent=x;s.style.setProperty('--i',i);h.append(s,i<w.length-1?' ':'')})}});
 
 /* ---------- scenes ---------- */
@@ -38,7 +41,10 @@ const on=v=>{view=v;root.classList.add('on');mark();if(run?.fwd){run=null;play(t
 // a film of the scenes: INTRO seconds of the laptop opening, then K seconds for each step of the timeline
 function film(t=0){if(flatNow())return;root.classList.add('film');root.classList.remove('on');const v=$('#v');let end=null,wide;const pick=()=>{const w=innerWidth/innerHeight>1.05;if(w===wide)return;const p=wide===undefined?null:v.currentTime;wide=w;v.src=D.films[w?0:1];if(p!==null){v.currentTime=p;end=null}};
  const time=()=>Math.max(0,(v.currentTime-INTRO)/K),stop=()=>{if(end===null)return;if(v.currentTime>=end-.02){v.pause();end=null}else(v.requestVideoFrameCallback?.bind(v)||requestAnimationFrame)(stop)};
- const upTo=x=>{const idle=end===null;end=x;v.play().catch(()=>{v.currentTime=x;end=null});if(idle)stop()};
+ // a phone that saves its battery may refuse to play: then the film is moved on by hand, until a touch allows it to play
+ let hand=0,asked=false;const byHand=()=>{const me=++hand;let p=v.currentTime,l=performance.now();(function f(){if(me!==hand||end===null||!v.paused)return;const n=performance.now();p+=Math.min(100,n-l)/1e3*v.playbackRate;l=n;if(p>=end){v.currentTime=end;end=null;return}if(!v.seeking)v.currentTime=p;requestAnimationFrame(f)})();
+  if(!asked){asked=true;const ask=()=>v.play().then(()=>{for(const k of ['touchend','click','keydown'])removeEventListener(k,ask);if(end===null)v.pause()},()=>{});for(const k of ['touchend','click','keydown'])addEventListener(k,ask)}};
+ const upTo=x=>{const idle=end===null;end=x;v.play().catch(()=>{if(end===x)byHand()});if(idle)stop()};
  const me={film:true,time:()=>end===null&&run?run.to:time(),play(to,rate){v.playbackRate=rate;upTo(INTRO+to*K)},hurry(){v.playbackRate=2},set:x=>new Promise(r=>{v.pause();end=null;v.playbackRate=1;const done=()=>{v.removeEventListener('seeked',done);clearTimeout(late);r()},late=setTimeout(done,2500);v.addEventListener('seeked',done);v.currentTime=INTRO+x*K+.001})};
  v.muted=true;v.onerror=()=>flat();v.addEventListener('loadeddata',async()=>{if(t||at||still)await me.set(t||E[at]);on(me);if(!t&&!at&&!still)upTo(INTRO)},{once:true});addEventListener('resize',pick);pick()}
 function flat(){if(flatNow())return;view=null;root.classList.remove('on','film','jump');root.classList.add('flat');const {map}=D;
@@ -50,5 +56,5 @@ function weakGraphics(){try{if(sessionStorage.film)return true}catch(e){}const c
  return/swiftshader|llvmpipe|softpipe|basic render|software|\bwarp\b/i.test(n)||/intel.*\b(gma|hd graphics(?! ?\d| family)|hd graphics (family|[2-5]\d{3})\b)/i.test(n)}
 let gave=false;const slow=t=>{if(gave)return;gave=true;try{sessionStorage.film=1}catch(e){}film(t)};
 if(q.has('flat'))flat();else if(q.has('film')||(!q.has('3d')&&weakGraphics()))film();
-else import(new URL(D.app,document.baseURI).href).then(m=>m.start({slow:q.has('3d')?()=>{}:slow,failed:()=>slow(0)})).then(v=>{if(v&&!gave)on(v)},e=>{console.error(e);slow(0)});
+else import(new URL(D.app,document.baseURI).href).then(m=>m.start({still,slow:q.has('3d')?()=>{}:slow,failed:()=>slow(0)})).then(v=>{if(v&&!gave)on(v)},e=>{console.error(e);slow(0)});
 if(q.has('test'))window.GO={go,at:()=>at,shown:()=>shown,view:()=>view,busy:()=>busy||!!run};

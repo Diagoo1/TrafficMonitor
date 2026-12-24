@@ -5,8 +5,8 @@ import {city} from './city.js';
 import {K} from './times.json';
 ColorManagement.enabled=false;
 const D=window.DATA,{map,pos}=D,rtl=D.l==='ar',dir=rtl?-1:1,q=new URLSearchParams(location.search),root=document.documentElement;
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-export function start({slow,failed}){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+export function start({still,slow,failed}){
 const renderer=new WebGLRenderer({canvas:$('#c'),alpha:true,antialias:true,stencil:false,powerPreference:'high-performance'});let started,over=false;const begun=new Promise(r=>{started=r});
 const giveUp=()=>{if(over)return;over=true;renderer.setAnimationLoop(null);const t=tl?tl.time():0;slow(t);setTimeout(()=>{renderer.dispose();renderer.forceContextLoss()},900)};
 const weak=q.has('weak')||(navigator.deviceMemory||8)<=3||(navigator.hardwareConcurrency||8)<=4;
@@ -199,7 +199,9 @@ function frame(time){const dt=last?time-last:16;last=time;const moving=Math.abs(
  renderer.render(scene,cam);drawn++;
  // the quality was chosen before the start; it drops while moving only if it must, and rises only at rest, where a change is not felt
  if(!live)acc.length=0;else if(wasLive&&dt<250){acc.push(dt);if(acc.length>=24){const m=[...acc].sort((x,y)=>x-y),avg=m.slice(0,20).reduce((x,y)=>x+y)/20;acc=[];st.fps=1000/avg;
-  if(avg>20){good=0;if(st.scale>st.min){st.scale=Math.max(st.min,st.scale*(avg>28?.68:.82));st.drops=(st.drops||0)+1;apply()}else if(!st.light){st.light=true;dust.visible=false;town.light()}if(avg>30&&st.scale<=st.min)return giveUp()}else if(avg<17.2)good++}}
+  // a steady 30 a second while the drawing itself is quick is the browser saving the battery, not a slow device
+  const saving=m[2]>30&&m[17]<37&&st.cost*(st.scale/.5)**2<16;
+  if(saving)good=0;else if(avg>20){good=0;if(st.scale>st.min){st.scale=Math.max(st.min,st.scale*(avg>28?.68:.82));st.drops=(st.drops||0)+1;apply()}else if(!st.light){st.light=true;dust.visible=false;town.light()}if(avg>30&&st.scale<=st.min)return giveUp()}else if(avg<17.2)good++}}
  if(!live&&good>6&&st.scale<1&&!st.drops){good=0;st.scale=Math.min(1,st.scale*1.15);apply()}
  wasLive=live;
  drawAt=time}
