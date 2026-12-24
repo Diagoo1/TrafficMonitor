@@ -216,5 +216,5 @@ function ready(){resize();build();
  if(tune()&&!q.has('3d'))return giveUp();renderer.setAnimationLoop(frame);started();const go=()=>{st.dirty=true};
  if(still||q.has('rec'))Object.assign(I,{open:1,on:1});else gsap.timeline({onUpdate:go}).to(I,{open:1,duration:1.7,ease:'power3.inOut'},.15).to(I,{on:1,duration:.7,ease:'power2.out'},1.05)}
 let mover;const view={time:()=>tl.time(),play(t,rate){mover?.kill();mover=gsap.to(tl,{time:t,duration:Math.abs(t-tl.time())*K*(t<tl.time()?.62:1)/rate,ease:'none'})},hurry(){mover?.timeScale(2)},set:async t=>{mover?.kill();tl.time(t);st.dirty=true}};
-if(q.has('test'))window.TM={frame,apply,rec(t,s){st.idle=false;st.time=s;tl.time(t);st.dirty=true;frame(performance.now())},tune,len:LEN,F,C,st,renderer,drawn:()=>drawn,tl:()=>tl,I};
+if(q.has('test')||q.has('info'))window.TM={frame,apply,rec(t,s){st.idle=false;st.time=s;tl.time(t);st.dirty=true;frame(performance.now())},tune,len:LEN,F,C,st,renderer,drawn:()=>drawn,tl:()=>tl,I};
 return begun.then(()=>view)}

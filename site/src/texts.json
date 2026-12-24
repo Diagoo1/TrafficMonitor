@@ -4,7 +4,8 @@
   "title": "Traffic Monitor: see your internet, live, on Windows",
   "about": "Live upload and download speed, usage per program, blocking, a real speed test and a full history. Free for Windows 10 and 11.",
   "get": "Download",
-  "motion": "Motion is off on this device. <b>Turn it on here</b>",
+  "motion": "Motion is off. <b>Turn it on</b>",
+  "stop": "Stop the motion",
   "other": "العربية",
   "scenes": [
    [
@@ -105,7 +106,8 @@
   "title": "مراقب الشبكة: الإنترنت بتاعك، قدام عينك، على ويندوز",
   "about": "سرعة الرفع والتنزيل لحظة بلحظة، واستهلاك كل برنامج، والمنع من الإنترنت، واختبار سرعة حقيقي، وسجل كامل. مجاني لويندوز 10 و11.",
   "get": "تحميل",
-  "motion": "الحركة موقوفة في جهازك، <b>شغّلها هنا</b>",
+  "motion": "الحركة موقوفة، <b>شغّلها</b>",
+  "stop": "إيقاف الحركة",
   "other": "English",
   "scenes": [
    [
